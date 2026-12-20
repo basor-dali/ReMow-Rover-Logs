@@ -235,9 +235,10 @@ Pull estimate warm-started at -0.1612 rad/s (from run 2).
   false stop; the heading was not wrong (heading against travel bearing:
   median 5.9 deg).
 - **Inside wheel:** commanded past 950 on 40 epochs, past neutral on 1 epoch
-  (count 1180 at 36.3 m, radius 0.41 m RIGHT). Read-back past neutral on 2
-  epochs, highest 1074 on the logged rows. The wheel stopped; it barely
-  reversed.
+  (count 1180 at 36.3 m, radius 0.41 m RIGHT). Read-back past neutral on the
+  2 epochs after it: 1102 and 1143. Whether the wheel turned backwards at
+  1143 is not known (the reverse side of the dead band is unmeasured); it was
+  0.4 s in the last metre of the route.
 - **Desired speed:** largest epoch-to-epoch change 0.053 m/s (0.297 on
   run 2). Command-slew-limited epochs: 22, the same as run 2.
 - **Pull estimate:** -0.161 at the start, as far as -0.256 in the bends,
