@@ -1,0 +1,21 @@
+2026-11-15 21:06:37,108 - INFO - Constants module loaded successfully
+2026-11-15 21:06:37,111 - WARNING - Failed to open RoboClaw on /dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x15A-if00
+2026-11-15 21:06:37,111 - INFO - Application started
+2026-11-15 21:06:37,111 - INFO - Starting main function
+2026-11-15 21:06:37,111 - INFO - Waiting for user input...
+2026-11-15 21:06:37,116 - INFO - Background GPS heading capture started
+2026-12-20 10:58:15,622 - INFO - Inactivity timeout reached. Restarting menu.
+2026-12-20 10:58:15,731 - INFO - Background GPS port closed
+2026-12-20 10:58:15,731 - WARNING - No valid heading captured to persist
+2026-12-20 10:58:15,731 - INFO - Waiting for user input...
+2026-12-20 10:58:15,732 - INFO - Background GPS heading capture started
+2026-12-20 11:00:15,820 - INFO - Inactivity timeout reached. Restarting menu.
+2026-12-20 11:00:15,939 - INFO - Background GPS port closed
+2026-12-20 11:00:15,939 - WARNING - No valid heading captured to persist
+2026-12-20 11:00:15,939 - INFO - Waiting for user input...
+2026-12-20 11:00:15,941 - INFO - Background GPS heading capture started
+2026-12-20 11:02:15,988 - INFO - Inactivity timeout reached. Restarting menu.
+2026-12-20 11:02:16,139 - INFO - Background GPS port closed
+2026-12-20 11:02:16,140 - WARNING - No valid heading captured to persist
+2026-12-20 11:02:16,140 - INFO - Waiting for user input...
+2026-12-20 11:02:16,142 - INFO - Background GPS heading capture started

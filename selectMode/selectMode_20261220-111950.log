@@ -83,3 +83,13 @@
 2026-12-20 11:34:52,141 - INFO - Persisted heading 251.4° (accuracy: 1.0°) captured at 2026-12-20 11:26:58
 2026-12-20 11:34:52,141 - INFO - Waiting for user input...
 2026-12-20 11:34:52,239 - INFO - Background GPS heading capture started
+2026-12-20 11:36:52,308 - INFO - Inactivity timeout reached. Restarting menu.
+2026-12-20 11:36:52,575 - INFO - Background GPS port closed
+2026-12-20 11:36:52,707 - INFO - Persisted heading 251.4° (accuracy: 1.0°) captured at 2026-12-20 11:26:58
+2026-12-20 11:36:52,718 - INFO - Waiting for user input...
+2026-12-20 11:36:52,922 - INFO - Background GPS heading capture started
+2026-12-20 11:38:52,933 - INFO - Inactivity timeout reached. Restarting menu.
+2026-12-20 11:38:53,047 - INFO - Background GPS port closed
+2026-12-20 11:38:53,190 - INFO - Persisted heading 251.4° (accuracy: 1.0°) captured at 2026-12-20 11:26:58
+2026-12-20 11:38:53,205 - INFO - Waiting for user input...
+2026-12-20 11:38:53,293 - INFO - Background GPS heading capture started
