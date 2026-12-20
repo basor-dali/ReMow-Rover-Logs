@@ -2,8 +2,8 @@
     "base_lat": 37.900945,
     "base_lon": -97.6642031667,
     "base_alt": null,
-    "last_valid_heading": 251.35544,
-    "last_heading_timestamp": "2026-12-20 11:26:58",
-    "yaw_bias_estimate": -0.16122,
-    "yaw_bias_timestamp": "2026-12-20 11:26:40"
+    "last_valid_heading": 308.79992,
+    "last_heading_timestamp": "2026-12-20 14:32:23",
+    "yaw_bias_estimate": -0.20313,
+    "yaw_bias_timestamp": "2026-12-20 14:32:21"
 }
