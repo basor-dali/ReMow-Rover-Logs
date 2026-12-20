@@ -192,3 +192,99 @@ It is not a fault.
   -0.16122).
 - **Today's bench and field results also exist under `bench/results/2026-12-20/`
   in the code repo** on the PC. That folder is git-ignored.
+
+## 6. Afternoon: one run with the four changes (14:31:29)
+
+Written after the morning sections. Where this section and section 3 disagree
+on cross-track figures, this one is right (see "Correction" below).
+
+### What was deployed
+
+Branch tip `3f5b700`, four commits after `6ba9ec1`, pulled on the Pi at about
+14:24 while parked. Local edit kept: `hold_stop_shaped = False`.
+`test_day_limits = False`. On the Pi the Repeat suite passes from an
+unmodified `git archive` copy of `3f5b700` (1405 tests, 1 skipped; Python
+3.11.2). In the deployed folder 8 shaped-hold-stop tests fail because of the
+local edit, and nothing else.
+
+| Commit | Change | Constant |
+|---|---|---|
+| `21a3275` | Antenna-spacing check on | `gnss_expected_baseline_m = 0.597`, `gnss_baseline_tolerance_m = 0.05` |
+| `b2a17dc` | Desired speed smoothed | `desired_speed_slew_mps2 = 0.25` |
+| `9da2aba` | Inside-wheel limit off, reverse allowed; adaptation hold-off | `yaw_inner_wheel_limit_counts = 1450`, `yaw_adapt_holdoff_epochs = 6` |
+| `3f5b700` | Gary's lead | `gary_arrow_lead_m = 2.0` |
+
+Decisions: the spacing check by the user (tape: 23.5 in = 0.597 m); the
+inside-wheel limit, the lead and the speed smoothing by Gary; reverse, and
+the 1450 limit, by the user. `docs/CHANGES-2026-12.md` section 10 describes
+them. At the time of the run that section, and the soak comparison in it,
+were not yet committed.
+
+### Run 3: `readRecordedRun-2026-12-20_14-31-29.log`, `2026-12-20_14-31-29_navigation_log.csv`
+
+Route 66. **Exit 0, path complete**, 37.2 m, 214 driven epochs, 13 held.
+Pull estimate warm-started at -0.1612 rad/s (from run 2).
+
+- **Start:** ready after 4.9 s, 25 of 25 epochs accepted by the spacing
+  check. Start pose 3.54 m from the route start, heading 44.8 deg, 42 deg off
+  the route direction.
+- **One spacing hold, 3 s after the start:** `baseline 0.647 m is not 0.597
+  +/- 0.050 m`, two invalid epochs in one stretch, 8 held epochs (1.6 s) with
+  the resume dwell. While driving the reported spacing was 0.568 to 0.645 m
+  (median 0.598). So good readings reach the top edge of the band. This is a
+  false stop; the heading was not wrong (heading against travel bearing:
+  median 5.9 deg).
+- **Inside wheel:** commanded past 950 on 40 epochs, past neutral on 1 epoch
+  (count 1180 at 36.3 m, radius 0.41 m RIGHT). Read-back past neutral on 2
+  epochs, highest 1074 on the logged rows. The wheel stopped; it barely
+  reversed.
+- **Desired speed:** largest epoch-to-epoch change 0.053 m/s (0.297 on
+  run 2). Command-slew-limited epochs: 22, the same as run 2.
+- **Pull estimate:** -0.161 at the start, as far as -0.256 in the bends,
+  -0.203 at the end, adapted on 154 epochs, frozen on 60 of 214, no fallback.
+  Saved to `config.json`.
+
+### Run 3 against run 2
+
+`cross_track_error`, driven rows, from the first row within 0.5 m of the
+route:
+
+| | Run 2 (11:25:50, `71c7169`) | Run 3 (14:31:29, `3f5b700`) |
+|---|---|---|
+| Median | 0.25 m | 0.23 m |
+| 95th percentile | 0.72 m | 0.97 m |
+| Maximum | 0.84 m | 1.36 m |
+| Where the maximum was | 21.7 m along (second bend) | 33.5 m along (last leg) |
+| Maximum by 6 m of route, from 0 | 0.51, 0.40, 0.43, 0.84, 0.35, 0.43, 0.29 | 0.43, 0.26, 0.37, 0.38, 0.54, 1.36, 0.38 |
+| GPS speed, median | 0.99 m/s | 0.92 m/s |
+| Radius fidelity (`analyze_run.py`, median) | 0.93x | 0.88x |
+
+One run each. The tight second bend tracked better with the changes (0.38
+against 0.84 m) and the last leg worse (1.36 against 0.43 m). Which change
+did which cannot be told from one run: all four went on together.
+
+### Correction to section 3
+
+Section 3 gives run 2's tracking as "median 0.34 m, p95 1.31 m, max 1.86 m".
+Those figures used the `signed_cross_track` column. That column is not the
+distance to the route; on run 3 it read +2.30 m at a point where
+`cross_track_error` was under 1.4 m. On `cross_track_error` run 2 was
+median 0.25, p95 0.72, max 0.84 m, as in the table above. The Pi-side
+watcher script used the same wrong column, so the figures relayed live
+during run 3 (up to 2.85 m) were also too high.
+
+### Open after this run
+
+- **Spacing tolerance.** 0.05 m gave a false stop on a good fix. Good
+  readings so far: 0.575 to 0.639 (run 2), 0.568 to 0.647 (run 3). The wrong
+  fix of run 1 read 0.735 to 0.750 at the start and 0.591 to 0.758 while
+  driving. 0.07 was suggested to the user; not changed.
+- **The pull estimate moved by about 0.09 rad/s through the bends** and came
+  most of the way back. Whether that is the hold-off not covering enough, a
+  real change of pull in turns, or the 2 m lead, is not known.
+- **Soak comparison (plant model, not the mower).** Fault-free runs on shared
+  seeds: the four changes together complete less often and track wider than
+  the branch at `6ba9ec1`; run one at a time, the 2 m lead widens the typical
+  error and the inside-wheel change adds aborts. Figures will be in
+  `docs/CHANGES-2026-12.md` section 10.5 once the runs finish. The model's
+  reverse side is a guess.
