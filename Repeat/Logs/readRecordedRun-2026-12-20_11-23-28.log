@@ -1,0 +1,1187 @@
+2026-12-20 11:23:28,777 - INFO - Logging initialized to /home/dali/Documents/ReMow-Rover-Tests/Repeat/Logs/readRecordedRun-2026-12-20_11-23-28.log
+2026-12-20 11:23:28,779 - INFO - RoboClaw opened successfully on /dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x15A-if00
+2026-12-20 11:23:28,779 - INFO - RoboClaw serial read timeout: 1s -> 0.1s (roboclaw_serial_timeout_s)
+2026-12-20 11:23:29,082 - INFO - Encoders reset to zero
+2026-12-20 11:23:29,083 - INFO - RoboClaw firmware version: 'USB Roboclaw 2x15a v4.4.3'
+2026-12-20 11:23:29,086 - INFO - RoboClaw M1 position PID (P, I, D, MaxI, deadzone, min, max): 5.5, 0, 0, 0, 0, 420, 1450
+2026-12-20 11:23:29,089 - INFO - RoboClaw M2 position PID (P, I, D, MaxI, deadzone, min, max): 5.5, 0, 0, 0, 0, 420, 1450
+2026-12-20 11:23:29,090 - INFO - RoboClaw encoder modes (M1, M2; bit 7 = absolute/analog, bit 0 = quadrature): 0x41, 0x41
+2026-12-20 11:23:29,092 - INFO - RoboClaw standard config: 0x00A3
+2026-12-20 11:23:29,092 - INFO - RoboClaw error/status word: 0x20000000
+2026-12-20 11:23:29,094 - INFO - RoboClaw main battery: 13.6 V
+2026-12-20 11:23:29,096 - INFO - RoboClaw buffers (M1, M2; 128 = idle and empty): 128, 128
+2026-12-20 11:23:29,096 - INFO - Starting readRecordedRun with combination: 66
+2026-12-20 11:23:29,096 - INFO - Selected most recent recording: 66_20260830-114454_GPSData.csv
+2026-12-20 11:23:29,100 - INFO - GREEN_LED initialized on GPIO 17
+2026-12-20 11:23:29,110 - INFO - Navigation CSV initialized at /home/dali/Documents/ReMow-Rover-Tests/Repeat/2026-12-20_11-23-29_navigation_log.csv
+2026-12-20 11:23:29,110 - INFO - ENU origin from first waypoint: 37.9008976667, -97.6641736667
+2026-12-20 11:23:29,210 - INFO - Path model: 35 rows -> 30 points -> 29 segments, 37.2m total, leading dwell 2.0s
+2026-12-20 11:23:29,210 - WARNING - guidance config: minimum_path_turn_radius (0.0) is at or below track_width/2 (0.35) -- the INNER WHEEL REVERSES and the mower PIVOTS instead of turning. Actuators saturate to full opposite lock. This is the 2026-07-05 death-spiral configuration; supervised operation only.
+2026-12-20 11:23:29,210 - INFO - === GUIDANCE: gary_arrows === arrow_lead=1.0m (snap=at-or-past vertex; at-or-past only overshoots, by up to one vertex spacing) vertex_tolerance=0.2m kappa_max=unbounded (no minimum radius) -- path_lookahead=3.0m is pure_pursuit-only and is NOT used in this mode
+2026-12-20 11:23:29,210 - WARNING - UNVALIDATED GUIDANCE MODE 'gary_arrows' IS ACTIVE. This steering law has not been field-validated on this machine. Supervised operation only; blade disabled; operator within reach of the physical kill switch.
+2026-12-20 11:23:29,222 - INFO - Actuators commanded to neutral (1100) -- Startup - ensuring neutral position
+2026-12-20 11:23:29,222 - INFO - Actuators initialized to neutral (1100)
+2026-12-20 11:23:29,223 - INFO - === EXECUTION LAYER: yaw_feedback (SIMULATED PROTOTYPE, not field-validated): ks=0.00262 m/s/count, kw=0.00158 rad/s/count, effective track 1.66 m, pull estimate +0.0000 rad/s (no usable stored estimate) ===
+2026-12-20 11:23:29,223 - WARNING - === EXECUTION LAYER yaw_feedback: these as-built stages are INACTIVE in this mode (they run only on a DWELL or fallback epoch): near-vertex radius floor (1b); inner-wheel reverse guard (1c); turn feasibility (2); curvature speed limit (3); Gary straight-heading speed cap (4); wheel-speed ceiling and the 2026-07-26 speed calibration (5-7); legacy lag speed cap (8); drive band (8b); static per-side trims (8c). Still active: speed reducer and floor, Gary's radius scale, the lag monitor, the command slew limit. ===
+2026-12-20 11:23:29,223 - INFO - === ACTUATOR TRIM: left +0, right +0 counts (0 = none; fades out over the last 100 counts before a rail; never applied to neutral) ===
+2026-12-20 11:23:29,223 - INFO - === ACTUATOR LAG: mode=monitor (measured and logged only; fault above 250 counts for 10 consecutive epochs); shadow follows a neutral command ===
+2026-12-20 11:23:29,223 - WARNING - === OFF-TRACK ABORT DISABLED (off_track_abort_enabled=False) ===
+2026-12-20 11:23:29,223 - WARNING - Nothing in software will stop this mower for leaving the route. The 15.0m sanity ceiling still applies, but there is no hardware interlock. Operator on the kill switch, open ground, clear of buildings.
+2026-12-20 11:23:29,223 - WARNING - === SKIP-ACQUIRE ENABLED (path_resume_nearest=True) ===
+2026-12-20 11:23:29,223 - WARNING - ACQUIRE is BYPASSED. Repeat will start in TRACK at the nearest projection on the recorded path; the recorded start point is NOT driven to. This is a gary_arrows TRACK test.
+2026-12-20 11:23:29,223 - WARNING - Refuses to start if cross-track exceeds infm (path_resume_max_cross_track). Rollback: set path_resume_nearest=False for normal ACQUIRE.
+2026-12-20 11:23:29,223 - WARNING - Start checks: heading error limit None (path_resume_max_heading_error_deg); refuse a start at the route END: True; arrow index from the projection: True.
+2026-12-20 11:23:29,223 - WARNING - On a LOOPED route this starts wherever the mower is parked, which may be a later leg. Park it where you intend the run to begin.
+2026-12-20 11:23:29,223 - INFO - === EFFECTIVE CONSTANTS (219) ===
+  accelDefault = 12000
+  actuator_cmd_ds_intercept = 1.74
+  actuator_cmd_ds_slope = -0.0013
+  actuator_command_slew_counts_per_epoch = 100.0
+  actuator_deadband_counts = 150.0
+  actuator_drive_band_edge_counts = 950
+  actuator_lag_fault_counts = 250
+  actuator_lag_fault_epochs = 10
+  actuator_lag_limit_counts_high = 600
+  actuator_lag_limit_counts_low = 250
+  actuator_lag_limit_counts_med = 400
+  actuator_lag_limiter_mode = 'monitor'
+  actuator_lag_shadow_reset_on_neutral = True
+  actuator_lag_slew_margin = 0.7
+  actuator_lag_speed_cap_high = 0.0
+  actuator_lag_speed_cap_low = 0.5
+  actuator_lag_speed_cap_med = 0.25
+  actuator_left_trim_counts = 0
+  actuator_max_position = 1450
+  actuator_min_position = 420
+  actuator_move_decel = 12000
+  actuator_move_speed = 20000
+  actuator_neutral_position = 1100
+  actuator_right_trim_counts = 0
+  actuator_slew_counts_per_epoch = 100.0
+  actuator_speed_slope = 0.002
+  actuator_top_speed_mps = 2.2352
+  actuator_trim_taper_counts = 100
+  align_exit_heading_error = 30.0
+  align_progress_min_delta = 1.0
+  align_progress_timeout_epochs = 25
+  alignment_pivot_speed = 0.5
+  desired_turn_radius_scale = 1.0
+  drive_band_enforced = True
+  drive_progress_min_delta = 0.05
+  drive_progress_timeout_epochs = 10
+  drive_repivot_threshold = 45.0
+  drive_speed_stall_epochs = 10
+  drive_speed_stall_max_actual = 0.05
+  drive_speed_stall_min_commanded = 0.3
+  drive_wrong_way_epochs = 10
+  drive_wrong_way_min_rate = 0.5
+  earth_radius = 6378137
+  execution_layer = 'yaw_feedback'
+  flush_input_before_command = True
+  gary_arrow_lead_m = 1.0
+  gary_closing_turn_enabled = False
+  gary_closing_turn_exit_closing_deg = 15.0
+  gary_closing_turn_exit_hc_deg = 90.0
+  gary_closing_turn_exit_offset_m = 0.15
+  gary_closing_turn_min_closing_deg = 5.0
+  gary_closing_turn_offset_m = 0.3
+  gary_diverge_radius_m = 4.0
+  gary_final_arrow_tolerance_m = 0.5
+  gary_heading_tolerance_deg = 5.0
+  gary_lead_nearest_vertex = False
+  gary_max_advances_per_epoch = 3
+  gary_near_vertex_mode = 'turn'
+  gary_offset_tolerance_m = 0.3
+  gary_straight_bad_heading_deg = 30.0
+  gary_straight_bad_heading_speed_cap = 0.5
+  gary_vertex_tolerance_m = 0.2
+  gnss_baseline_tolerance_m = 0.08
+  gnss_epoch_period_s = 0.2
+  gnss_expected_baseline_m = None
+  gnss_hold_abort_count = 3
+  gnss_hold_abort_window_s = 60.0
+  gnss_pair_by_time_tag = True
+  gnss_pair_tolerance_ms = 50
+  gnss_ready_consecutive_epochs = 25
+  gnss_resume_consecutive_epochs = 5
+  gnss_ride_through_epochs = 1
+  gps_baud_rate = 230400
+  gps_ready_blink_interval = 1.0
+  gps_ready_timeout = 60.0
+  gps_serial_port = '/dev/serial/by-id/usb-u-blox_AG_-_www.u-blox.com_u-blox_GNSS_receiver-if00'
+  gps_silence_abort_timeout = 30.0
+  gps_silence_pause_timeout = 2.0
+  guidance_aligned_deadband_deg = 1.0
+  guidance_allow_speed_below_floor = False
+  guidance_antiparallel_deg = 150.0
+  guidance_capture_cross_gain = 0.35
+  guidance_capture_exit_cross_track = 0.3
+  guidance_capture_exit_epochs = 3
+  guidance_capture_exit_heading = 15.0
+  guidance_capture_heading_gain = 0.8
+  guidance_capture_reentry_cross_track = 0.6
+  guidance_curvature_deadband = 0.04
+  guidance_lookahead_base = 2.0
+  guidance_lookahead_max = 5.0
+  guidance_lookahead_min = 1.5
+  guidance_lookahead_time = 0.8
+  guidance_max_curvature_rate = 0.6
+  guidance_max_lateral_accel = 1.5
+  guidance_min_intersect_distance = 0.2
+  guidance_mode = 'gary_arrows'
+  guidance_parallel_eps_deg = 0.5
+  guidance_reversal_threshold = 0.05
+  guidance_speed_limiting_enabled = False
+  guidance_tangent_confidence_floor = 0.6
+  guidance_tangent_window = 3.0
+  handoff_max_heading_error = 45.0
+  heading_alignment_position_tolerance = 2.0
+  heading_alignment_turn_radius = 2.0
+  heading_cog_abort_deg = 90.0
+  heading_cog_abort_epochs = 5
+  heading_correction_threshold = 30.0
+  heading_settle_epochs = 5
+  heading_stale_abort_timeout = 30.0
+  heading_stale_timeout = 3.0
+  hold_stop_neutral_margin_counts = 60
+  hold_stop_ramp_epochs = 2
+  hold_stop_shaped = False
+  inner_wheel_reverse_allowed = False
+  lam_ram_max_clamp = 100.0
+  lam_ram_min_clamp = 20.0
+  large_heading_error_threshold = 45.0
+  left_actuator_displacement = 0.254
+  left_wheel_radius = 0.216
+  log_verbose_gps = False
+  max_acquire_distance = 15.0
+  max_alignment_angle = 10.0
+  max_commanded_wheel_speed_mps = 1.2
+  max_drive_repivot_count = 3
+  max_heading_accuracy = 30.0
+  max_lateral_offset = 0.3
+  max_leading_dwell_s = 5.0
+  max_recorded_point_jump_m = 25.0
+  minimum_actuator_displacement = 20.0
+  minimum_approach_speed = 0.5
+  minimum_cog_speed = 0.5
+  minimum_correction_speed = 0.75
+  minimum_path_turn_radius = 0.0
+  minimum_speed_threshold = 0.1
+  nav_log_hold_rows = True
+  navigation_approach_distance = 2.0
+  navigation_min_turn_radius = 0.6
+  navigation_speed = 1.0
+  navigation_steering_gain = 1.0
+  navigation_timeout = 300.0
+  no_progress_epochs = 25
+  no_progress_min_delta = 0.05
+  off_track_abort_distance = 2.0
+  off_track_abort_enabled = False
+  off_track_abort_epochs = 15
+  path_end_tolerance = 0.5
+  path_lookahead = 3.0
+  path_min_segment_length = 0.25
+  path_min_total_length = 2.0
+  path_on_track_threshold = 0.5
+  path_resume_arrow_index_from_projection = True
+  path_resume_max_cross_track = inf
+  path_resume_max_heading_error_deg = None
+  path_resume_nearest = True
+  path_resume_refuse_at_route_end = True
+  path_start_acquire_tolerance = 0.3
+  path_start_on_path_arc = 3.0
+  path_stationary_speed = 0.1
+  pivot_fine_forward_position = 830
+  pivot_fine_reverse_position = 1370
+  pivot_fine_threshold = 30.0
+  pivot_forward_position = 830
+  pivot_progress_min_delta = 1.0
+  pivot_progress_timeout_epochs = 25
+  pivot_reverse_position = 1370
+  pivot_settle_drift_tolerance = 30.0
+  pivot_settle_epochs = 3
+  pivot_settle_rate_threshold = 5.0
+  pivot_to_bearing_tolerance = 10.0
+  pivot_to_heading_tolerance = 3.0
+  position_stale_abort_timeout = 30.0
+  position_stale_timeout = 1.0
+  readback_fault_enabled = True
+  readback_fault_max = 1500
+  readback_fault_min = 380
+  readback_fault_samples = 2
+  replay_leading_dwell = False
+  require_ack_0xff = True
+  resend_unchanged_after_s = 1.0
+  right_actuator_displacement = 0.254
+  right_wheel_radius = 0.216
+  roboclaw_baud_rate = 115200
+  roboclaw_buffer_mode = 1
+  roboclaw_log_buffers = True
+  roboclaw_serial_port = '/dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x15A-if00'
+  roboclaw_serial_timeout_s = 0.1
+  skip_unchanged_targets = True
+  speed_reducer_multiplier = 0.85
+  start_heading_tolerance = 8.0
+  start_position_tolerance = 0.3
+  stop_align_redrive_threshold = 0.8
+  test_day_limits = False
+  test_day_off_track_abort_distance = 3.0
+  test_day_start_max_heading_error_deg = 30.0
+  test_day_start_max_offset_m = 1.0
+  tight_turn_speed_cap_min = 0.5
+  tight_turn_speed_cap_radius = 2.0
+  track_width = 0.7
+  turn_feasibility_enabled = True
+  turn_feasibility_max_speed_mps = 1.1
+  yaw_adapt_max_count = 900
+  yaw_adapt_min_speed_mps = 0.4
+  yaw_bias_gain = 0.06
+  yaw_bias_max_age_days = 30.0
+  yaw_bias_max_radps = 0.45
+  yaw_bias_persist = True
+  yaw_bias_save_min_adapt_epochs = 25
+  yaw_epoch_s = 0.2
+  yaw_min_radius_m = 0.05
+  yaw_model_delay_epochs = 3
+  yaw_model_lag_s = 0.3
+  yaw_rate_gain_radps_per_count = 0.00158
+  yaw_rate_window_epochs = 2
+  yaw_speed_gain_mps_per_count = 0.00262
+  yaw_straight_radius_m = 1000.0
+  yaw_trim_ceiling_counts = 1080
+  readRecordedRun.ACCEL = 8000
+  readRecordedRun.SPEED = 30000
+  readRecordedRun.DECEL = 8000
+=== END CONSTANTS ===
+2026-12-20 11:23:29,223 - INFO - === UNIFIED PATH FOLLOWER INITIALIZED ===
+2026-12-20 11:23:29,224 - INFO - First segment: heading 2.5°, length 0.33m; path ends at (3.30E, 2.61N)
+2026-12-20 11:23:29,224 - INFO - Initial state: FOLLOWING_PATH (follower mode ACQUIRE)
+2026-12-20 11:23:29,224 - INFO - Acquire timeout: 300.0s
+2026-12-20 11:23:29,224 - INFO - === WAITING FOR GPS RTK FIX ===
+2026-12-20 11:23:29,224 - INFO - Need: relPosValid=1, carrSoln=2, relPosHeadingValid=1 (timeout: 60.0s)
+2026-12-20 11:23:29,224 - INFO - Need 25 consecutive good epochs (gnss_ready_consecutive_epochs); baseline check: OFF (gnss_expected_baseline_m = None)
+2026-12-20 11:23:29,235 - INFO - GPS status: relPosValid=0, carrSoln=1, headingValid=0 baseline=0.0m accHeading=0.0deg good 0/25 (0.0s)
+2026-12-20 11:23:30,197 - INFO - GPS status: relPosValid=0, carrSoln=1, headingValid=0 baseline=0.0m accHeading=0.0deg good 0/25 (1.0s)
+2026-12-20 11:23:31,181 - INFO - GPS status: relPosValid=0, carrSoln=1, headingValid=0 baseline=0.0m accHeading=0.0deg good 0/25 (2.0s)
+2026-12-20 11:23:32,180 - INFO - GPS status: relPosValid=0, carrSoln=1, headingValid=0 baseline=0.0m accHeading=0.0deg good 0/25 (3.0s)
+2026-12-20 11:23:33,182 - INFO - GPS status: relPosValid=0, carrSoln=1, headingValid=0 baseline=0.0m accHeading=0.0deg good 0/25 (4.0s)
+2026-12-20 11:23:34,185 - INFO - GPS status: relPosValid=0, carrSoln=1, headingValid=0 baseline=0.0m accHeading=0.0deg good 0/25 (5.0s)
+2026-12-20 11:23:35,181 - INFO - GPS status: relPosValid=0, carrSoln=1, headingValid=0 baseline=0.0m accHeading=0.0deg good 0/25 (6.0s)
+2026-12-20 11:23:36,186 - INFO - GPS status: relPosValid=0, carrSoln=1, headingValid=0 baseline=0.0m accHeading=0.0deg good 0/25 (7.0s)
+2026-12-20 11:23:37,184 - INFO - GPS status: relPosValid=0, carrSoln=1, headingValid=0 baseline=0.0m accHeading=0.0deg good 0/25 (8.0s)
+2026-12-20 11:23:38,183 - INFO - GPS status: relPosValid=0, carrSoln=1, headingValid=0 baseline=0.0m accHeading=0.0deg good 0/25 (9.0s)
+2026-12-20 11:23:39,189 - INFO - GPS status: relPosValid=0, carrSoln=1, headingValid=0 baseline=0.0m accHeading=0.0deg good 0/25 (10.0s)
+2026-12-20 11:23:40,184 - INFO - GPS status: relPosValid=0, carrSoln=1, headingValid=0 baseline=0.0m accHeading=0.0deg good 0/25 (11.0s)
+2026-12-20 11:23:41,183 - INFO - GPS status: relPosValid=0, carrSoln=1, headingValid=0 baseline=0.0m accHeading=0.0deg good 0/25 (12.0s)
+2026-12-20 11:23:42,196 - INFO - GPS status: relPosValid=0, carrSoln=1, headingValid=0 baseline=0.0m accHeading=0.0deg good 0/25 (13.0s)
+2026-12-20 11:23:43,185 - INFO - GPS status: relPosValid=0, carrSoln=1, headingValid=0 baseline=0.0m accHeading=0.0deg good 0/25 (14.0s)
+2026-12-20 11:23:44,189 - INFO - GPS status: relPosValid=0, carrSoln=1, headingValid=0 baseline=0.0m accHeading=0.0deg good 0/25 (15.0s)
+2026-12-20 11:23:45,203 - INFO - GPS status: relPosValid=0, carrSoln=1, headingValid=0 baseline=0.0m accHeading=0.0deg good 0/25 (16.0s)
+2026-12-20 11:23:46,216 - INFO - GPS status: relPosValid=0, carrSoln=1, headingValid=0 baseline=0.0m accHeading=0.0deg good 0/25 (17.0s)
+2026-12-20 11:23:47,195 - INFO - GPS status: relPosValid=0, carrSoln=1, headingValid=0 baseline=0.0m accHeading=0.0deg good 0/25 (18.0s)
+2026-12-20 11:23:47,353 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=11.6873m accHeading=5.73681deg good 0/25 (18.1s)
+2026-12-20 11:23:47,528 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=10.7074m accHeading=5.14437deg good 0/25 (18.3s)
+2026-12-20 11:23:47,716 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=10.6032m accHeading=4.46661deg good 0/25 (18.5s)
+2026-12-20 11:23:47,915 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=10.5028m accHeading=3.981deg good 0/25 (18.7s)
+2026-12-20 11:23:48,135 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=10.425999999999998m accHeading=3.63634deg good 0/25 (18.9s)
+2026-12-20 11:23:48,316 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=10.344100000000001m accHeading=3.38203deg good 0/25 (19.1s)
+2026-12-20 11:23:48,507 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=10.2377m accHeading=3.21479deg good 0/25 (19.3s)
+2026-12-20 11:23:48,716 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=10.159600000000001m accHeading=3.07475deg good 0/25 (19.5s)
+2026-12-20 11:23:48,916 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=10.0985m accHeading=2.95813deg good 0/25 (19.7s)
+2026-12-20 11:23:49,131 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=10.0686m accHeading=2.85349deg good 0/25 (19.9s)
+2026-12-20 11:23:49,335 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=10.0254m accHeading=2.76706deg good 0/25 (20.1s)
+2026-12-20 11:23:49,520 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.931799999999999m accHeading=2.66415deg good 0/25 (20.3s)
+2026-12-20 11:23:49,719 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.8555m accHeading=2.57594deg good 0/25 (20.5s)
+2026-12-20 11:23:49,919 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.8093m accHeading=2.51012deg good 0/25 (20.7s)
+2026-12-20 11:23:50,129 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.7617m accHeading=2.47468deg good 0/25 (20.9s)
+2026-12-20 11:23:50,306 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.7452m accHeading=2.44197deg good 0/25 (21.1s)
+2026-12-20 11:23:50,515 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.7258m accHeading=2.36543deg good 0/25 (21.3s)
+2026-12-20 11:23:50,716 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.7177m accHeading=2.30245deg good 0/25 (21.5s)
+2026-12-20 11:23:50,917 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.7053m accHeading=2.25064deg good 0/25 (21.7s)
+2026-12-20 11:23:51,122 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.697899999999999m accHeading=2.20809deg good 0/25 (21.9s)
+2026-12-20 11:23:51,315 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.7272m accHeading=2.17295deg good 0/25 (22.1s)
+2026-12-20 11:23:51,514 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.7071m accHeading=2.1309deg good 0/25 (22.3s)
+2026-12-20 11:23:51,714 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.7092m accHeading=2.09978deg good 0/25 (22.5s)
+2026-12-20 11:23:51,915 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.7217m accHeading=2.07521deg good 0/25 (22.7s)
+2026-12-20 11:23:52,117 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.7337m accHeading=2.04863deg good 0/25 (22.9s)
+2026-12-20 11:23:52,317 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.7507m accHeading=2.02793deg good 0/25 (23.1s)
+2026-12-20 11:23:52,516 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.7529m accHeading=2.02deg good 0/25 (23.3s)
+2026-12-20 11:23:52,713 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.7568m accHeading=2.01356deg good 0/25 (23.5s)
+2026-12-20 11:23:52,913 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.758099999999999m accHeading=2.01046deg good 0/25 (23.7s)
+2026-12-20 11:23:53,121 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.7623m accHeading=2.01003deg good 0/25 (23.9s)
+2026-12-20 11:23:53,316 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.783m accHeading=2.0067deg good 0/25 (24.1s)
+2026-12-20 11:23:53,514 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.7891m accHeading=1.99203deg good 0/25 (24.3s)
+2026-12-20 11:23:53,716 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.8226m accHeading=1.97515deg good 0/25 (24.5s)
+2026-12-20 11:23:53,911 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.8164m accHeading=1.97028deg good 0/25 (24.7s)
+2026-12-20 11:23:54,132 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.8099m accHeading=1.96807deg good 0/25 (24.9s)
+2026-12-20 11:23:54,318 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.813099999999999m accHeading=1.96974deg good 0/25 (25.1s)
+2026-12-20 11:23:54,516 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.7932m accHeading=1.96601deg good 0/25 (25.3s)
+2026-12-20 11:23:54,713 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.7791m accHeading=1.96327deg good 0/25 (25.5s)
+2026-12-20 11:23:54,917 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.7705m accHeading=1.97138deg good 0/25 (25.7s)
+2026-12-20 11:23:55,122 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.7596m accHeading=1.98813deg good 0/25 (25.9s)
+2026-12-20 11:23:55,318 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.7616m accHeading=1.99821deg good 0/25 (26.1s)
+2026-12-20 11:23:55,519 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.703m accHeading=2.01035deg good 0/25 (26.3s)
+2026-12-20 11:23:55,713 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.6718m accHeading=2.0192deg good 0/25 (26.5s)
+2026-12-20 11:23:55,917 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.6337m accHeading=2.03207deg good 0/25 (26.7s)
+2026-12-20 11:23:56,132 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.625599999999999m accHeading=2.03864deg good 0/25 (26.9s)
+2026-12-20 11:23:56,316 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.5877m accHeading=2.0595deg good 0/25 (27.1s)
+2026-12-20 11:23:56,512 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.5243m accHeading=2.07911deg good 0/25 (27.3s)
+2026-12-20 11:23:56,717 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.4611m accHeading=2.09145deg good 0/25 (27.5s)
+2026-12-20 11:23:56,916 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.4084m accHeading=2.10876deg good 0/25 (27.7s)
+2026-12-20 11:23:57,125 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.3709m accHeading=2.12247deg good 0/25 (27.9s)
+2026-12-20 11:23:57,319 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.332m accHeading=2.13277deg good 0/25 (28.1s)
+2026-12-20 11:23:57,512 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.269m accHeading=2.15246deg good 0/25 (28.3s)
+2026-12-20 11:23:57,712 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.2478m accHeading=2.19028deg good 0/25 (28.5s)
+2026-12-20 11:23:57,915 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.2341m accHeading=2.22096deg good 0/25 (28.7s)
+2026-12-20 11:23:58,134 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.2186m accHeading=2.25238deg good 0/25 (28.9s)
+2026-12-20 11:23:58,307 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.2032m accHeading=2.28144deg good 0/25 (29.1s)
+2026-12-20 11:23:58,520 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.0329m accHeading=2.22759deg good 0/25 (29.3s)
+2026-12-20 11:23:58,713 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=9.008099999999999m accHeading=2.26786deg good 0/25 (29.5s)
+2026-12-20 11:23:58,914 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=8.9775m accHeading=2.30673deg good 0/25 (29.7s)
+2026-12-20 11:23:59,120 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=8.9503m accHeading=2.34236deg good 0/25 (29.9s)
+2026-12-20 11:23:59,313 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=8.934199999999999m accHeading=2.37508deg good 0/25 (30.1s)
+2026-12-20 11:23:59,513 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=8.6851m accHeading=2.32272deg good 0/25 (30.3s)
+2026-12-20 11:23:59,713 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=8.6385m accHeading=2.37761deg good 0/25 (30.5s)
+2026-12-20 11:23:59,910 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=8.598099999999999m accHeading=2.42808deg good 0/25 (30.7s)
+2026-12-20 11:24:00,115 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=8.5627m accHeading=2.47212deg good 0/25 (30.9s)
+2026-12-20 11:24:00,315 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=8.5322m accHeading=2.51463deg good 0/25 (31.1s)
+2026-12-20 11:24:00,515 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=8.3087m accHeading=2.46509deg good 0/25 (31.3s)
+2026-12-20 11:24:00,718 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=8.2577m accHeading=2.50638deg good 0/25 (31.5s)
+2026-12-20 11:24:00,918 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=8.2216m accHeading=2.53835deg good 0/25 (31.7s)
+2026-12-20 11:24:01,131 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=8.1782m accHeading=2.57541deg good 0/25 (31.9s)
+2026-12-20 11:24:01,318 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=8.138200000000001m accHeading=2.61181deg good 0/25 (32.1s)
+2026-12-20 11:24:01,523 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=8.0435m accHeading=2.65147deg good 0/25 (32.3s)
+2026-12-20 11:24:01,724 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=7.9691m accHeading=2.69132deg good 0/25 (32.5s)
+2026-12-20 11:24:01,910 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=7.8923000000000005m accHeading=2.71959deg good 0/25 (32.7s)
+2026-12-20 11:24:02,123 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=7.834199999999999m accHeading=2.75659deg good 0/25 (32.9s)
+2026-12-20 11:24:02,314 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=7.807799999999999m accHeading=2.80758deg good 0/25 (33.1s)
+2026-12-20 11:24:02,518 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=7.6963m accHeading=2.82547deg good 0/25 (33.3s)
+2026-12-20 11:24:02,717 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=7.6362m accHeading=2.86421deg good 0/25 (33.5s)
+2026-12-20 11:24:02,915 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=7.5823m accHeading=2.89993deg good 0/25 (33.7s)
+2026-12-20 11:24:03,125 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=7.5319m accHeading=2.93405deg good 0/25 (33.9s)
+2026-12-20 11:24:03,318 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=7.5024m accHeading=2.97044deg good 0/25 (34.1s)
+2026-12-20 11:24:03,511 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=7.4221m accHeading=2.97117deg good 0/25 (34.3s)
+2026-12-20 11:24:03,709 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=7.389500000000001m accHeading=3.02414deg good 0/25 (34.5s)
+2026-12-20 11:24:03,913 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=7.3636m accHeading=3.08063deg good 0/25 (34.7s)
+2026-12-20 11:24:04,134 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=7.3351m accHeading=3.12255deg good 0/25 (34.9s)
+2026-12-20 11:24:04,321 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=7.311m accHeading=3.1674deg good 0/25 (35.1s)
+2026-12-20 11:24:04,520 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=7.0465m accHeading=2.93277deg good 0/25 (35.3s)
+2026-12-20 11:24:04,724 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.9838m accHeading=2.92951deg good 0/25 (35.5s)
+2026-12-20 11:24:04,925 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.9253m accHeading=2.91889deg good 0/25 (35.7s)
+2026-12-20 11:24:05,129 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.8695m accHeading=2.90384deg good 0/25 (35.9s)
+2026-12-20 11:24:05,319 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.8196m accHeading=2.8891deg good 0/25 (36.1s)
+2026-12-20 11:24:05,515 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.7561m accHeading=2.86967deg good 0/25 (36.3s)
+2026-12-20 11:24:05,717 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.7024m accHeading=2.86111deg good 0/25 (36.5s)
+2026-12-20 11:24:05,915 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.6552m accHeading=2.84576deg good 0/25 (36.7s)
+2026-12-20 11:24:06,135 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.6074m accHeading=2.81895deg good 0/25 (36.9s)
+2026-12-20 11:24:06,307 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.5799m accHeading=2.81188deg good 0/25 (37.1s)
+2026-12-20 11:24:06,515 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.514500000000001m accHeading=2.77034deg good 0/25 (37.3s)
+2026-12-20 11:24:06,717 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.4676m accHeading=2.72831deg good 0/25 (37.5s)
+2026-12-20 11:24:06,921 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.4136m accHeading=2.68572deg good 0/25 (37.7s)
+2026-12-20 11:24:07,125 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.3815m accHeading=2.65282deg good 0/25 (37.9s)
+2026-12-20 11:24:07,316 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.348400000000001m accHeading=2.6166deg good 0/25 (38.1s)
+2026-12-20 11:24:07,536 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.3588m accHeading=2.57611deg good 0/25 (38.3s)
+2026-12-20 11:24:07,727 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.3065999999999995m accHeading=2.49092deg good 0/25 (38.5s)
+2026-12-20 11:24:07,927 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.2592m accHeading=2.41971deg good 0/25 (38.7s)
+2026-12-20 11:24:08,130 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.2456m accHeading=2.38339deg good 0/25 (38.9s)
+2026-12-20 11:24:08,327 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.2254m accHeading=2.3335deg good 0/25 (39.1s)
+2026-12-20 11:24:08,530 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.209m accHeading=2.31348deg good 0/25 (39.3s)
+2026-12-20 11:24:08,728 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.19m accHeading=2.2759deg good 0/25 (39.5s)
+2026-12-20 11:24:08,924 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.1663m accHeading=2.2342deg good 0/25 (39.7s)
+2026-12-20 11:24:09,137 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.15m accHeading=2.19663deg good 0/25 (39.9s)
+2026-12-20 11:24:09,329 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.1327m accHeading=2.1673deg good 0/25 (40.1s)
+2026-12-20 11:24:09,546 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.1348m accHeading=2.14575deg good 0/25 (40.3s)
+2026-12-20 11:24:09,731 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.124199999999999m accHeading=2.10762deg good 0/25 (40.5s)
+2026-12-20 11:24:09,922 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=6.0102m accHeading=2.00349deg good 0/25 (40.7s)
+2026-12-20 11:24:10,153 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.9925m accHeading=1.96635deg good 0/25 (40.9s)
+2026-12-20 11:24:10,343 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.9846m accHeading=1.93946deg good 0/25 (41.1s)
+2026-12-20 11:24:10,533 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.9891m accHeading=1.9258deg good 0/25 (41.3s)
+2026-12-20 11:24:10,715 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.9737m accHeading=1.88198deg good 0/25 (41.5s)
+2026-12-20 11:24:10,930 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.9622m accHeading=1.85906deg good 0/25 (41.7s)
+2026-12-20 11:24:11,125 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.9508m accHeading=1.83922deg good 0/25 (41.9s)
+2026-12-20 11:24:11,318 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.9424m accHeading=1.8257deg good 0/25 (42.1s)
+2026-12-20 11:24:11,540 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.9314m accHeading=1.81667deg good 0/25 (42.3s)
+2026-12-20 11:24:11,718 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.8834m accHeading=1.73695deg good 0/25 (42.5s)
+2026-12-20 11:24:11,917 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.859400000000001m accHeading=1.71737deg good 0/25 (42.7s)
+2026-12-20 11:24:12,136 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.8374m accHeading=1.70086deg good 0/25 (42.9s)
+2026-12-20 11:24:12,319 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.817m accHeading=1.69128deg good 0/25 (43.1s)
+2026-12-20 11:24:12,512 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.7983m accHeading=1.68597deg good 0/25 (43.3s)
+2026-12-20 11:24:12,714 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.785900000000001m accHeading=1.6822deg good 0/25 (43.5s)
+2026-12-20 11:24:12,916 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.7789m accHeading=1.60254deg good 0/25 (43.7s)
+2026-12-20 11:24:13,120 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.7489m accHeading=1.60288deg good 0/25 (43.9s)
+2026-12-20 11:24:13,316 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.7262m accHeading=1.6034deg good 0/25 (44.1s)
+2026-12-20 11:24:13,528 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.7049m accHeading=1.6028deg good 0/25 (44.3s)
+2026-12-20 11:24:13,713 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.689400000000001m accHeading=1.60464deg good 0/25 (44.5s)
+2026-12-20 11:24:13,913 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.7007m accHeading=1.55484deg good 0/25 (44.7s)
+2026-12-20 11:24:14,127 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.6707m accHeading=1.55346deg good 0/25 (44.9s)
+2026-12-20 11:24:14,314 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.6431m accHeading=1.55349deg good 0/25 (45.1s)
+2026-12-20 11:24:14,516 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.6208m accHeading=1.55437deg good 0/25 (45.3s)
+2026-12-20 11:24:14,719 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.6032m accHeading=1.55763deg good 0/25 (45.5s)
+2026-12-20 11:24:14,916 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.6563m accHeading=1.46422deg good 0/25 (45.7s)
+2026-12-20 11:24:15,130 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.604500000000001m accHeading=1.46668deg good 0/25 (45.9s)
+2026-12-20 11:24:15,320 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.5564m accHeading=1.47255deg good 0/25 (46.1s)
+2026-12-20 11:24:15,549 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.5221m accHeading=1.47501deg good 0/25 (46.3s)
+2026-12-20 11:24:15,720 - INFO - GPS status: relPosValid=1, carrSoln=1, headingValid=1 baseline=5.4934m accHeading=1.47951deg good 0/25 (46.5s)
+2026-12-20 11:24:16,027 - INFO - GPS status: relPosValid=1, carrSoln=0, headingValid=1 baseline=9.021m accHeading=0.52115deg good 0/25 (46.8s)
+2026-12-20 11:24:16,123 - INFO - GPS status: relPosValid=1, carrSoln=0, headingValid=1 baseline=9.0169m accHeading=0.55274deg good 0/25 (46.9s)
+2026-12-20 11:24:16,322 - INFO - GPS status: relPosValid=1, carrSoln=0, headingValid=1 baseline=9.0116m accHeading=0.58273deg good 0/25 (47.1s)
+2026-12-20 11:24:16,624 - INFO - GPS status: relPosValid=1, carrSoln=0, headingValid=1 baseline=9.0068m accHeading=0.60887deg good 0/25 (47.4s)
+2026-12-20 11:24:16,725 - INFO - GPS status: relPosValid=1, carrSoln=0, headingValid=1 baseline=9.0055m accHeading=0.63499deg good 0/25 (47.5s)
+2026-12-20 11:24:16,920 - INFO - GPS status: relPosValid=1, carrSoln=0, headingValid=1 baseline=8.996599999999999m accHeading=0.66101deg good 0/25 (47.7s)
+2026-12-20 11:24:17,124 - INFO - GPS status: relPosValid=1, carrSoln=0, headingValid=1 baseline=8.9862m accHeading=0.68607deg good 0/25 (47.9s)
+2026-12-20 11:24:17,318 - INFO - GPS status: relPosValid=1, carrSoln=0, headingValid=1 baseline=8.9769m accHeading=0.71028deg good 0/25 (48.1s)
+2026-12-20 11:24:17,559 - INFO - GPS status: relPosValid=1, carrSoln=2, headingValid=1 baseline=0.7426999999999999m accHeading=0.85038deg good 1/25 (48.3s)
+2026-12-20 11:24:17,721 - INFO - GPS status: relPosValid=1, carrSoln=2, headingValid=1 baseline=0.7465999999999999m accHeading=0.84989deg good 2/25 (48.5s)
+2026-12-20 11:24:17,910 - INFO - GPS status: relPosValid=1, carrSoln=2, headingValid=1 baseline=0.7483m accHeading=0.84981deg good 3/25 (48.7s)
+2026-12-20 11:24:18,140 - INFO - GPS status: relPosValid=1, carrSoln=2, headingValid=1 baseline=0.7497m accHeading=0.84904deg good 4/25 (48.9s)
+2026-12-20 11:24:18,319 - INFO - GPS status: relPosValid=1, carrSoln=2, headingValid=1 baseline=0.7486m accHeading=0.84829deg good 5/25 (49.1s)
+2026-12-20 11:24:18,513 - INFO - GPS status: relPosValid=1, carrSoln=2, headingValid=1 baseline=0.7467m accHeading=0.85068deg good 6/25 (49.3s)
+2026-12-20 11:24:18,714 - INFO - GPS status: relPosValid=1, carrSoln=2, headingValid=1 baseline=0.7452m accHeading=0.85038deg good 7/25 (49.5s)
+2026-12-20 11:24:18,913 - INFO - GPS status: relPosValid=1, carrSoln=2, headingValid=1 baseline=0.7452m accHeading=0.84986deg good 8/25 (49.7s)
+2026-12-20 11:24:19,121 - INFO - GPS status: relPosValid=1, carrSoln=2, headingValid=1 baseline=0.7465999999999999m accHeading=0.84914deg good 9/25 (49.9s)
+2026-12-20 11:24:19,319 - INFO - GPS status: relPosValid=1, carrSoln=2, headingValid=1 baseline=0.7456999999999999m accHeading=0.85095deg good 10/25 (50.1s)
+2026-12-20 11:24:19,539 - INFO - GPS status: relPosValid=1, carrSoln=2, headingValid=1 baseline=0.7413m accHeading=0.85373deg good 11/25 (50.3s)
+2026-12-20 11:24:19,709 - INFO - GPS status: relPosValid=1, carrSoln=2, headingValid=1 baseline=0.7419m accHeading=0.85257deg good 12/25 (50.5s)
+2026-12-20 11:24:19,914 - INFO - GPS status: relPosValid=1, carrSoln=2, headingValid=1 baseline=0.7436m accHeading=0.8521deg good 13/25 (50.7s)
+2026-12-20 11:24:20,130 - INFO - GPS status: relPosValid=1, carrSoln=2, headingValid=1 baseline=0.7386m accHeading=0.85397deg good 14/25 (50.9s)
+2026-12-20 11:24:20,314 - INFO - GPS status: relPosValid=1, carrSoln=2, headingValid=1 baseline=0.7421m accHeading=0.85255deg good 15/25 (51.1s)
+2026-12-20 11:24:20,513 - INFO - GPS status: relPosValid=1, carrSoln=2, headingValid=1 baseline=0.7456m accHeading=0.85092deg good 16/25 (51.3s)
+2026-12-20 11:24:20,716 - INFO - GPS status: relPosValid=1, carrSoln=2, headingValid=1 baseline=0.7414000000000001m accHeading=0.85286deg good 17/25 (51.5s)
+2026-12-20 11:24:20,920 - INFO - GPS status: relPosValid=1, carrSoln=2, headingValid=1 baseline=0.738m accHeading=0.85532deg good 18/25 (51.7s)
+2026-12-20 11:24:21,125 - INFO - GPS status: relPosValid=1, carrSoln=2, headingValid=1 baseline=0.7387999999999999m accHeading=0.85365deg good 19/25 (51.9s)
+2026-12-20 11:24:21,315 - INFO - GPS status: relPosValid=1, carrSoln=2, headingValid=1 baseline=0.7415999999999999m accHeading=0.85322deg good 20/25 (52.1s)
+2026-12-20 11:24:21,535 - INFO - GPS status: relPosValid=1, carrSoln=2, headingValid=1 baseline=0.738m accHeading=0.85643deg good 21/25 (52.3s)
+2026-12-20 11:24:21,721 - INFO - GPS status: relPosValid=1, carrSoln=2, headingValid=1 baseline=0.7356m accHeading=0.8585deg good 22/25 (52.5s)
+2026-12-20 11:24:21,923 - INFO - GPS status: relPosValid=1, carrSoln=2, headingValid=1 baseline=0.7354999999999999m accHeading=0.85786deg good 23/25 (52.7s)
+2026-12-20 11:24:22,127 - INFO - GPS status: relPosValid=1, carrSoln=2, headingValid=1 baseline=0.7373000000000001m accHeading=0.85573deg good 24/25 (52.9s)
+2026-12-20 11:24:22,311 - INFO - GPS status: relPosValid=1, carrSoln=2, headingValid=1 baseline=0.7356999999999999m accHeading=0.85741deg good 25/25 (53.1s)
+2026-12-20 11:24:22,311 - INFO - === GPS RTK FIXED — ready to navigate (53.1s) ===
+2026-12-20 11:24:22,325 - INFO - Using persisted heading from driving to work area: 352.78° (captured at 2026-11-15 14:05:30)
+2026-12-20 11:24:22,325 - WARNING - Epoch timeout (53.2s) - GNRMC=False, RELPOSNED=False - holding neutral
+2026-12-20 11:24:22,336 - INFO - Actuators commanded to neutral (1100) -- Incomplete GPS epoch - waiting
+2026-12-20 11:24:22,515 - INFO - 2026-12-20 11:24:22 Initial Moving Baseline state: active
+2026-12-20 11:24:22,515 - INFO - 2026-12-20 11:24:22 Initial carrier solution: fixed
+2026-12-20 11:24:22,516 - INFO - 2026-12-20 11:24:22 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:22,516 - INFO - 2026-12-20 11:24:22 [3.4 OBSERVED] turn_direction: STRAIGHT
+2026-12-20 11:24:22,516 - INFO - 2026-12-20 11:24:22 [3.4 OBSERVED] estimated left/right wheel speeds: 0.007, 0.007 m/s
+2026-12-20 11:24:22,516 - INFO - 2026-12-20 11:24:22 GNSS valid again - holding neutral for 5 consecutive valid epochs before resuming
+2026-12-20 11:24:22,529 - INFO - Actuators commanded to neutral (1100) -- GNSS resume dwell
+2026-12-20 11:24:22,715 - INFO - 2026-12-20 11:24:22 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:22,715 - INFO - 2026-12-20 11:24:22 [3.4 OBSERVED] turn_direction: RIGHT
+2026-12-20 11:24:22,715 - INFO - 2026-12-20 11:24:22 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:22,728 - INFO - Actuators commanded to neutral (1100) -- GNSS resume dwell
+2026-12-20 11:24:22,915 - INFO - 2026-12-20 11:24:22 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:22,915 - INFO - 2026-12-20 11:24:22 [3.4 OBSERVED] turn_direction: RIGHT
+2026-12-20 11:24:22,915 - INFO - 2026-12-20 11:24:22 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:22,928 - INFO - Actuators commanded to neutral (1100) -- GNSS resume dwell
+2026-12-20 11:24:23,126 - INFO - 2026-12-20 11:24:23 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:23,126 - INFO - 2026-12-20 11:24:23 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:23,126 - INFO - 2026-12-20 11:24:23 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:23,138 - INFO - Actuators commanded to neutral (1100) -- GNSS resume dwell
+2026-12-20 11:24:23,323 - INFO - 2026-12-20 11:24:23 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:23,323 - INFO - 2026-12-20 11:24:23 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:23,323 - INFO - 2026-12-20 11:24:23 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:23,323 - INFO - 2026-12-20 11:24:23 GNSS valid again - resuming
+2026-12-20 11:24:23,326 - INFO - 2026-12-20 11:24:23 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:23,326 - WARNING - 2026-12-20 11:24:23 [FOLLOW] ACQUIRE SKIPPED -> TRACK at nearest projection: progress=0.00m of 37.2m (remaining 37.2m), cross=4.35m (limit infm), heading=62.8° (-60° from the route direction), arrow index 0, target_progress=1.37m, target=(0.01,1.37), alpha=-35.3°
+2026-12-20 11:24:23,326 - WARNING - 2026-12-20 11:24:23 [FOLLOW] GARY_ARROWS TRACK GUIDANCE IS NOW ACTIVE - this run evaluates it from epoch one; the recorded start point was never driven to
+2026-12-20 11:24:23,327 - INFO - 2026-12-20 11:24:23 [FOLLOW] TRACK: progress=0.00m/37.2m seg=0 cross=4.35m alpha=-35.3° target=(0.01,1.37) R=4.70 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:23,327 - INFO - 2026-12-20 11:24:23 Turn: LEFT, R: 4.70m, v_L: 0.88 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:23,327 - INFO - 2026-12-20 11:24:23 [SLEW] command step limited to 100 counts/epoch: 764/620 -> 1000/1000 (last sent 1100/1100)
+2026-12-20 11:24:23,327 - INFO - 2026-12-20 11:24:23 left_actuator_position: 1000 (counts) from v_L 0.880 m/s
+2026-12-20 11:24:23,327 - INFO - 2026-12-20 11:24:23 right_actuator_position: 1000 (counts) from v_R 1.258 m/s
+2026-12-20 11:24:23,338 - INFO - Sent actuator positions to RoboClaw → M1 (left): 1000, M2 (right): 1000 (counts)
+2026-12-20 11:24:23,339 - INFO - 2026-12-20 11:24:23 APPLY → left_pos: 1000, right_pos: 1000 (counts), v_L: 0.88 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:23,339 - INFO - 2026-12-20 11:24:23 Path tracking needs correction: heading_ok=False (alpha=35.3deg), distance_ok=False (cross=4.349m)
+2026-12-20 11:24:23,550 - INFO - 2026-12-20 11:24:23 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:23,550 - INFO - 2026-12-20 11:24:23 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:23,550 - INFO - 2026-12-20 11:24:23 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:23,555 - INFO - 2026-12-20 11:24:23 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:23,555 - INFO - 2026-12-20 11:24:23 [FOLLOW] TRACK: progress=0.00m/37.2m seg=0 cross=4.35m alpha=-35.0° target=(0.01,1.37) R=4.74 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:23,555 - INFO - 2026-12-20 11:24:23 Turn: LEFT, R: 4.74m, v_L: 0.88 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:23,555 - INFO - 2026-12-20 11:24:23 [SLEW] command step limited to 100 counts/epoch: 763/620 -> 900/900 (last sent 1000/1000)
+2026-12-20 11:24:23,555 - INFO - 2026-12-20 11:24:23 left_actuator_position: 900 (counts) from v_L 0.883 m/s
+2026-12-20 11:24:23,555 - INFO - 2026-12-20 11:24:23 right_actuator_position: 900 (counts) from v_R 1.258 m/s
+2026-12-20 11:24:23,568 - INFO - Sent actuator positions to RoboClaw → M1 (left): 900, M2 (right): 900 (counts)
+2026-12-20 11:24:23,569 - INFO - 2026-12-20 11:24:23 APPLY → left_pos: 900, right_pos: 900 (counts), v_L: 0.88 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:23,569 - INFO - 2026-12-20 11:24:23 Path tracking needs correction: heading_ok=False (alpha=35.0deg), distance_ok=False (cross=4.349m)
+2026-12-20 11:24:23,716 - INFO - 2026-12-20 11:24:23 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:23,716 - INFO - 2026-12-20 11:24:23 [3.4 OBSERVED] turn_direction: RIGHT
+2026-12-20 11:24:23,716 - INFO - 2026-12-20 11:24:23 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:23,721 - INFO - 2026-12-20 11:24:23 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:23,722 - INFO - 2026-12-20 11:24:23 [FOLLOW] TRACK: progress=0.00m/37.2m seg=0 cross=4.35m alpha=-35.2° target=(0.01,1.37) R=4.71 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:23,722 - INFO - 2026-12-20 11:24:23 Turn: LEFT, R: 4.71m, v_L: 0.88 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:23,722 - INFO - 2026-12-20 11:24:23 [SLEW] command step limited to 100 counts/epoch: 764/620 -> 800/800 (last sent 900/900)
+2026-12-20 11:24:23,722 - INFO - 2026-12-20 11:24:23 left_actuator_position: 800 (counts) from v_L 0.880 m/s
+2026-12-20 11:24:23,722 - INFO - 2026-12-20 11:24:23 right_actuator_position: 800 (counts) from v_R 1.258 m/s
+2026-12-20 11:24:23,736 - INFO - Sent actuator positions to RoboClaw → M1 (left): 800, M2 (right): 800 (counts)
+2026-12-20 11:24:23,736 - INFO - 2026-12-20 11:24:23 APPLY → left_pos: 800, right_pos: 800 (counts), v_L: 0.88 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:23,736 - INFO - 2026-12-20 11:24:23 Path tracking needs correction: heading_ok=False (alpha=35.2deg), distance_ok=False (cross=4.349m)
+2026-12-20 11:24:23,914 - INFO - 2026-12-20 11:24:23 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:23,914 - INFO - 2026-12-20 11:24:23 [3.4 OBSERVED] turn_direction: RIGHT
+2026-12-20 11:24:23,915 - INFO - 2026-12-20 11:24:23 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:23,919 - INFO - 2026-12-20 11:24:23 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:23,919 - INFO - 2026-12-20 11:24:23 [FOLLOW] TRACK: progress=0.00m/37.2m seg=0 cross=4.35m alpha=-35.3° target=(0.01,1.37) R=4.70 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:23,919 - INFO - 2026-12-20 11:24:23 Turn: LEFT, R: 4.70m, v_L: 0.88 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:23,919 - INFO - 2026-12-20 11:24:23 [SLEW] command step limited to 100 counts/epoch: 764/620 -> 764/700 (last sent 800/800)
+2026-12-20 11:24:23,919 - INFO - 2026-12-20 11:24:23 left_actuator_position: 764 (counts) from v_L 0.880 m/s
+2026-12-20 11:24:23,919 - INFO - 2026-12-20 11:24:23 right_actuator_position: 700 (counts) from v_R 1.258 m/s
+2026-12-20 11:24:23,935 - INFO - Sent actuator positions to RoboClaw → M1 (left): 764, M2 (right): 700 (counts)
+2026-12-20 11:24:23,935 - INFO - 2026-12-20 11:24:23 APPLY → left_pos: 764, right_pos: 700 (counts), v_L: 0.88 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:23,935 - INFO - 2026-12-20 11:24:23 Path tracking needs correction: heading_ok=False (alpha=35.3deg), distance_ok=False (cross=4.349m)
+2026-12-20 11:24:24,122 - INFO - 2026-12-20 11:24:24 [3.4 OBSERVED] current_turn_radius: 1.26m
+2026-12-20 11:24:24,123 - INFO - 2026-12-20 11:24:24 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:24,123 - INFO - 2026-12-20 11:24:24 [3.4 OBSERVED] estimated left/right wheel speeds: 0.130, 0.230 m/s
+2026-12-20 11:24:24,128 - INFO - 2026-12-20 11:24:24 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:24,128 - INFO - 2026-12-20 11:24:24 [FOLLOW] TRACK: progress=0.00m/37.2m seg=0 cross=4.32m alpha=-33.7° target=(0.01,1.37) R=4.89 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:24,128 - INFO - 2026-12-20 11:24:24 Turn: LEFT, R: 4.89m, v_L: 0.89 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:24,128 - INFO - 2026-12-20 11:24:24 left_actuator_position: 760 (counts) from v_L 0.891 m/s
+2026-12-20 11:24:24,128 - INFO - 2026-12-20 11:24:24 right_actuator_position: 620 (counts) from v_R 1.258 m/s
+2026-12-20 11:24:24,142 - INFO - Sent actuator positions to RoboClaw → M1 (left): 760, M2 (right): 620 (counts)
+2026-12-20 11:24:24,142 - INFO - 2026-12-20 11:24:24 APPLY → left_pos: 760, right_pos: 620 (counts), v_L: 0.89 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:24,142 - INFO - 2026-12-20 11:24:24 Path tracking needs correction: heading_ok=False (alpha=33.7deg), distance_ok=False (cross=4.317m)
+2026-12-20 11:24:24,317 - INFO - 2026-12-20 11:24:24 [3.4 OBSERVED] current_turn_radius: 2.00m
+2026-12-20 11:24:24,318 - INFO - 2026-12-20 11:24:24 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:24,318 - INFO - 2026-12-20 11:24:24 [3.4 OBSERVED] estimated left/right wheel speeds: 0.273, 0.389 m/s
+2026-12-20 11:24:24,322 - INFO - 2026-12-20 11:24:24 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:24,322 - INFO - 2026-12-20 11:24:24 [FOLLOW] TRACK: progress=0.00m/37.2m seg=0 cross=4.24m alpha=-32.4° target=(0.01,1.37) R=5.02 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:24,322 - INFO - 2026-12-20 11:24:24 Turn: LEFT, R: 5.02m, v_L: 0.90 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:24,322 - INFO - 2026-12-20 11:24:24 left_actuator_position: 757 (counts) from v_L 0.899 m/s
+2026-12-20 11:24:24,322 - INFO - 2026-12-20 11:24:24 right_actuator_position: 620 (counts) from v_R 1.258 m/s
+2026-12-20 11:24:24,336 - INFO - Sent actuator positions to RoboClaw → M1 (left): 757, M2 (right): 620 (counts)
+2026-12-20 11:24:24,336 - INFO - 2026-12-20 11:24:24 APPLY → left_pos: 757, right_pos: 620 (counts), v_L: 0.90 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:24,336 - INFO - 2026-12-20 11:24:24 Path tracking needs correction: heading_ok=False (alpha=32.4deg), distance_ok=False (cross=4.245m)
+2026-12-20 11:24:24,515 - INFO - 2026-12-20 11:24:24 [3.4 OBSERVED] current_turn_radius: 4.85m
+2026-12-20 11:24:24,515 - INFO - 2026-12-20 11:24:24 [3.4 OBSERVED] turn_direction: RIGHT
+2026-12-20 11:24:24,515 - INFO - 2026-12-20 11:24:24 [3.4 OBSERVED] estimated left/right wheel speeds: 0.714, 0.618 m/s
+2026-12-20 11:24:24,519 - INFO - 2026-12-20 11:24:24 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:24,519 - INFO - 2026-12-20 11:24:24 [FOLLOW] TRACK: progress=0.00m/37.2m seg=0 cross=4.15m alpha=-34.9° target=(0.01,1.37) R=4.56 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:24,520 - INFO - 2026-12-20 11:24:24 Turn: LEFT, R: 4.56m, v_L: 0.87 m/s, v_R: 1.25 m/s
+2026-12-20 11:24:24,520 - INFO - 2026-12-20 11:24:24 left_actuator_position: 768 (counts) from v_L 0.870 m/s
+2026-12-20 11:24:24,520 - INFO - 2026-12-20 11:24:24 right_actuator_position: 621 (counts) from v_R 1.255 m/s
+2026-12-20 11:24:24,532 - INFO - Sent actuator positions to RoboClaw → M1 (left): 768, M2 (right): 621 (counts)
+2026-12-20 11:24:24,532 - INFO - 2026-12-20 11:24:24 APPLY → left_pos: 768, right_pos: 621 (counts), v_L: 0.87 m/s, v_R: 1.25 m/s
+2026-12-20 11:24:24,532 - INFO - 2026-12-20 11:24:24 Path tracking needs correction: heading_ok=False (alpha=34.9deg), distance_ok=False (cross=4.148m)
+2026-12-20 11:24:24,721 - INFO - 2026-12-20 11:24:24 [3.4 OBSERVED] current_turn_radius: 2.03m
+2026-12-20 11:24:24,721 - INFO - 2026-12-20 11:24:24 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:24,721 - INFO - 2026-12-20 11:24:24 [3.4 OBSERVED] estimated left/right wheel speeds: 0.695, 0.983 m/s
+2026-12-20 11:24:24,725 - INFO - 2026-12-20 11:24:24 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:24,725 - INFO - 2026-12-20 11:24:24 [FOLLOW] TRACK: progress=0.00m/37.2m seg=0 cross=3.95m alpha=-30.6° target=(0.01,1.37) R=5.01 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:24,725 - INFO - 2026-12-20 11:24:24 Turn: LEFT, R: 5.01m, v_L: 0.90 m/s, v_R: 1.24 m/s
+2026-12-20 11:24:24,725 - INFO - 2026-12-20 11:24:24 left_actuator_position: 757 (counts) from v_L 0.899 m/s
+2026-12-20 11:24:24,726 - INFO - 2026-12-20 11:24:24 right_actuator_position: 626 (counts) from v_R 1.242 m/s
+2026-12-20 11:24:24,739 - INFO - Sent actuator positions to RoboClaw → M1 (left): 757, M2 (right): 626 (counts)
+2026-12-20 11:24:24,739 - INFO - 2026-12-20 11:24:24 APPLY → left_pos: 757, right_pos: 626 (counts), v_L: 0.90 m/s, v_R: 1.24 m/s
+2026-12-20 11:24:24,739 - INFO - 2026-12-20 11:24:24 Path tracking needs correction: heading_ok=False (alpha=30.6deg), distance_ok=False (cross=3.951m)
+2026-12-20 11:24:24,917 - INFO - 2026-12-20 11:24:24 [3.4 OBSERVED] current_turn_radius: 2.55m
+2026-12-20 11:24:24,917 - INFO - 2026-12-20 11:24:24 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:24,917 - INFO - 2026-12-20 11:24:24 [3.4 OBSERVED] estimated left/right wheel speeds: 0.825, 1.088 m/s
+2026-12-20 11:24:24,921 - INFO - 2026-12-20 11:24:24 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:24,921 - INFO - 2026-12-20 11:24:24 [FOLLOW] TRACK: progress=0.00m/37.2m seg=0 cross=3.75m alpha=-26.8° target=(0.01,1.37) R=5.48 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:24,922 - INFO - 2026-12-20 11:24:24 Turn: LEFT, R: 5.48m, v_L: 0.92 m/s, v_R: 1.21 m/s
+2026-12-20 11:24:24,922 - INFO - 2026-12-20 11:24:24 left_actuator_position: 747 (counts) from v_L 0.925 m/s
+2026-12-20 11:24:24,922 - INFO - 2026-12-20 11:24:24 right_actuator_position: 640 (counts) from v_R 1.205 m/s
+2026-12-20 11:24:24,935 - INFO - Sent actuator positions to RoboClaw → M1 (left): 747, M2 (right): 640 (counts)
+2026-12-20 11:24:24,935 - INFO - 2026-12-20 11:24:24 APPLY → left_pos: 747, right_pos: 640 (counts), v_L: 0.92 m/s, v_R: 1.21 m/s
+2026-12-20 11:24:24,935 - INFO - 2026-12-20 11:24:24 Path tracking needs correction: heading_ok=False (alpha=26.8deg), distance_ok=False (cross=3.748m)
+2026-12-20 11:24:25,122 - INFO - 2026-12-20 11:24:25 [3.4 OBSERVED] current_turn_radius: 4.90m
+2026-12-20 11:24:25,122 - INFO - 2026-12-20 11:24:25 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:25,122 - INFO - 2026-12-20 11:24:25 [3.4 OBSERVED] estimated left/right wheel speeds: 0.926, 1.069 m/s
+2026-12-20 11:24:25,125 - INFO - 2026-12-20 11:24:25 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:25,125 - INFO - 2026-12-20 11:24:25 [FOLLOW] TRACK: progress=0.00m/37.2m seg=0 cross=3.56m alpha=-25.0° target=(0.01,1.37) R=5.65 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:25,125 - INFO - 2026-12-20 11:24:25 Turn: LEFT, R: 5.65m, v_L: 0.94 m/s, v_R: 1.19 m/s
+2026-12-20 11:24:25,126 - INFO - 2026-12-20 11:24:25 left_actuator_position: 743 (counts) from v_L 0.935 m/s
+2026-12-20 11:24:25,126 - INFO - 2026-12-20 11:24:25 right_actuator_position: 647 (counts) from v_R 1.187 m/s
+2026-12-20 11:24:25,139 - INFO - Sent actuator positions to RoboClaw → M1 (left): 743, M2 (right): 647 (counts)
+2026-12-20 11:24:25,139 - INFO - 2026-12-20 11:24:25 APPLY → left_pos: 743, right_pos: 647 (counts), v_L: 0.94 m/s, v_R: 1.19 m/s
+2026-12-20 11:24:25,139 - INFO - 2026-12-20 11:24:25 Path tracking needs correction: heading_ok=False (alpha=25.0deg), distance_ok=False (cross=3.560m)
+2026-12-20 11:24:25,318 - INFO - 2026-12-20 11:24:25 [3.4 OBSERVED] current_turn_radius: 2.06m
+2026-12-20 11:24:25,318 - INFO - 2026-12-20 11:24:25 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:25,318 - INFO - 2026-12-20 11:24:25 [3.4 OBSERVED] estimated left/right wheel speeds: 0.786, 1.108 m/s
+2026-12-20 11:24:25,322 - INFO - 2026-12-20 11:24:25 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:25,322 - INFO - 2026-12-20 11:24:25 [FOLLOW] TRACK: progress=0.00m/37.2m seg=0 cross=3.36m alpha=-20.3° target=(0.01,1.37) R=6.55 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:25,322 - INFO - 2026-12-20 11:24:25 Turn: LEFT, R: 6.55m, v_L: 0.97 m/s, v_R: 1.17 m/s
+2026-12-20 11:24:25,323 - INFO - 2026-12-20 11:24:25 left_actuator_position: 728 (counts) from v_L 0.975 m/s
+2026-12-20 11:24:25,323 - INFO - 2026-12-20 11:24:25 right_actuator_position: 653 (counts) from v_R 1.171 m/s
+2026-12-20 11:24:25,335 - INFO - Sent actuator positions to RoboClaw → M1 (left): 728, M2 (right): 653 (counts)
+2026-12-20 11:24:25,335 - INFO - 2026-12-20 11:24:25 APPLY → left_pos: 728, right_pos: 653 (counts), v_L: 0.97 m/s, v_R: 1.17 m/s
+2026-12-20 11:24:25,335 - INFO - 2026-12-20 11:24:25 Path tracking needs correction: heading_ok=False (alpha=20.3deg), distance_ok=False (cross=3.356m)
+2026-12-20 11:24:25,535 - INFO - 2026-12-20 11:24:25 [3.4 OBSERVED] current_turn_radius: 1.51m
+2026-12-20 11:24:25,535 - INFO - 2026-12-20 11:24:25 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:25,535 - INFO - 2026-12-20 11:24:25 [3.4 OBSERVED] estimated left/right wheel speeds: 0.655, 1.049 m/s
+2026-12-20 11:24:25,539 - INFO - 2026-12-20 11:24:25 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:25,539 - INFO - 2026-12-20 11:24:25 [FOLLOW] TRACK: progress=0.00m/37.2m seg=0 cross=3.15m alpha=-12.9° target=(0.01,1.37) R=8.83 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:25,539 - INFO - 2026-12-20 11:24:25 Turn: LEFT, R: 8.83m, v_L: 1.04 m/s, v_R: 1.14 m/s
+2026-12-20 11:24:25,539 - INFO - 2026-12-20 11:24:25 left_actuator_position: 703 (counts) from v_L 1.040 m/s
+2026-12-20 11:24:25,539 - INFO - 2026-12-20 11:24:25 right_actuator_position: 665 (counts) from v_R 1.140 m/s
+2026-12-20 11:24:25,552 - INFO - Sent actuator positions to RoboClaw → M1 (left): 703, M2 (right): 665 (counts)
+2026-12-20 11:24:25,552 - INFO - 2026-12-20 11:24:25 APPLY → left_pos: 703, right_pos: 665 (counts), v_L: 1.04 m/s, v_R: 1.14 m/s
+2026-12-20 11:24:25,552 - INFO - 2026-12-20 11:24:25 Path tracking needs correction: heading_ok=False (alpha=12.9deg), distance_ok=False (cross=3.154m)
+2026-12-20 11:24:25,715 - INFO - 2026-12-20 11:24:25 [3.4 OBSERVED] current_turn_radius: 5.83m
+2026-12-20 11:24:25,715 - INFO - 2026-12-20 11:24:25 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:25,715 - INFO - 2026-12-20 11:24:25 [3.4 OBSERVED] estimated left/right wheel speeds: 1.004, 1.132 m/s
+2026-12-20 11:24:25,719 - INFO - 2026-12-20 11:24:25 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:25,719 - INFO - 2026-12-20 11:24:25 [FOLLOW] TRACK: progress=0.00m/37.2m seg=0 cross=2.94m alpha=-11.7° target=(0.01,1.37) R=9.05 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:25,720 - INFO - 2026-12-20 11:24:25 Turn: LEFT, R: 9.05m, v_L: 1.05 m/s, v_R: 1.13 m/s
+2026-12-20 11:24:25,720 - INFO - 2026-12-20 11:24:25 left_actuator_position: 701 (counts) from v_L 1.045 m/s
+2026-12-20 11:24:25,720 - INFO - 2026-12-20 11:24:25 right_actuator_position: 669 (counts) from v_R 1.129 m/s
+2026-12-20 11:24:25,732 - INFO - Sent actuator positions to RoboClaw → M1 (left): 701, M2 (right): 669 (counts)
+2026-12-20 11:24:25,732 - INFO - 2026-12-20 11:24:25 APPLY → left_pos: 701, right_pos: 669 (counts), v_L: 1.05 m/s, v_R: 1.13 m/s
+2026-12-20 11:24:25,733 - INFO - 2026-12-20 11:24:25 Path tracking needs correction: heading_ok=False (alpha=11.7deg), distance_ok=False (cross=2.942m)
+2026-12-20 11:24:25,907 - INFO - 2026-12-20 11:24:25 [3.4 OBSERVED] current_turn_radius: 2.91m
+2026-12-20 11:24:25,907 - INFO - 2026-12-20 11:24:25 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:25,907 - INFO - 2026-12-20 11:24:25 [3.4 OBSERVED] estimated left/right wheel speeds: 0.928, 1.182 m/s
+2026-12-20 11:24:25,911 - INFO - 2026-12-20 11:24:25 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:25,911 - INFO - 2026-12-20 11:24:25 [FOLLOW] TRACK: progress=0.00m/37.2m seg=0 cross=2.75m alpha=-7.6° target=(0.01,1.37) R=10.93 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:25,912 - INFO - 2026-12-20 11:24:25 Turn: LEFT, R: 10.93m, v_L: 1.08 m/s, v_R: 1.13 m/s
+2026-12-20 11:24:25,912 - INFO - 2026-12-20 11:24:25 left_actuator_position: 688 (counts) from v_L 1.079 m/s
+2026-12-20 11:24:25,912 - INFO - 2026-12-20 11:24:25 right_actuator_position: 668 (counts) from v_R 1.132 m/s
+2026-12-20 11:24:25,924 - INFO - Sent actuator positions to RoboClaw → M1 (left): 688, M2 (right): 668 (counts)
+2026-12-20 11:24:25,924 - INFO - 2026-12-20 11:24:25 APPLY → left_pos: 688, right_pos: 668 (counts), v_L: 1.08 m/s, v_R: 1.13 m/s
+2026-12-20 11:24:25,925 - INFO - 2026-12-20 11:24:25 Path tracking needs correction: heading_ok=True (alpha=7.6deg), distance_ok=False (cross=2.748m)
+2026-12-20 11:24:26,137 - INFO - 2026-12-20 11:24:26 [3.4 OBSERVED] current_turn_radius: 1.99m
+2026-12-20 11:24:26,138 - INFO - 2026-12-20 11:24:26 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:26,138 - INFO - 2026-12-20 11:24:26 [3.4 OBSERVED] estimated left/right wheel speeds: 0.746, 1.066 m/s
+2026-12-20 11:24:26,144 - INFO - 2026-12-20 11:24:26 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:26,144 - INFO - 2026-12-20 11:24:26 [FOLLOW] TRACK: progress=0.00m/37.2m seg=0 cross=2.53m alpha=-1.1° target=(0.01,1.37) R=16.00 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:26,145 - INFO - 2026-12-20 11:24:26 Turn: LEFT, R: 16.00m, v_L: 1.13 m/s, v_R: 1.11 m/s
+2026-12-20 11:24:26,145 - INFO - 2026-12-20 11:24:26 left_actuator_position: 668 (counts) from v_L 1.132 m/s
+2026-12-20 11:24:26,145 - INFO - 2026-12-20 11:24:26 right_actuator_position: 675 (counts) from v_R 1.113 m/s
+2026-12-20 11:24:26,157 - INFO - Sent actuator positions to RoboClaw → M1 (left): 668, M2 (right): 675 (counts)
+2026-12-20 11:24:26,157 - INFO - 2026-12-20 11:24:26 APPLY → left_pos: 668, right_pos: 675 (counts), v_L: 1.13 m/s, v_R: 1.11 m/s
+2026-12-20 11:24:26,158 - INFO - 2026-12-20 11:24:26 Path tracking needs correction: heading_ok=True (alpha=1.1deg), distance_ok=False (cross=2.534m)
+2026-12-20 11:24:26,322 - INFO - 2026-12-20 11:24:26 [3.4 OBSERVED] current_turn_radius: 2.61m
+2026-12-20 11:24:26,322 - INFO - 2026-12-20 11:24:26 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:26,322 - INFO - 2026-12-20 11:24:26 [3.4 OBSERVED] estimated left/right wheel speeds: 0.827, 1.083 m/s
+2026-12-20 11:24:26,325 - INFO - 2026-12-20 11:24:26 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:26,326 - INFO - 2026-12-20 11:24:26 [FOLLOW] TRACK: progress=0.00m/37.2m seg=0 cross=2.40m alpha=3.9° target=(0.01,1.37) R=22.23 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:26,326 - INFO - 2026-12-20 11:24:26 Turn: LEFT, R: 22.23m, v_L: 1.17 m/s, v_R: 1.10 m/s
+2026-12-20 11:24:26,326 - INFO - 2026-12-20 11:24:26 left_actuator_position: 655 (counts) from v_L 1.166 m/s
+2026-12-20 11:24:26,326 - INFO - 2026-12-20 11:24:26 right_actuator_position: 681 (counts) from v_R 1.098 m/s
+2026-12-20 11:24:26,338 - INFO - Sent actuator positions to RoboClaw → M1 (left): 655, M2 (right): 681 (counts)
+2026-12-20 11:24:26,338 - INFO - 2026-12-20 11:24:26 APPLY → left_pos: 655, right_pos: 681 (counts), v_L: 1.17 m/s, v_R: 1.10 m/s
+2026-12-20 11:24:26,339 - INFO - 2026-12-20 11:24:26 Path tracking needs correction: heading_ok=True (alpha=3.9deg), distance_ok=False (cross=2.402m)
+2026-12-20 11:24:26,524 - INFO - 2026-12-20 11:24:26 [3.4 OBSERVED] current_turn_radius: 9.25m
+2026-12-20 11:24:26,525 - INFO - 2026-12-20 11:24:26 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:26,525 - INFO - 2026-12-20 11:24:26 [3.4 OBSERVED] estimated left/right wheel speeds: 0.974, 1.050 m/s
+2026-12-20 11:24:26,528 - INFO - 2026-12-20 11:24:26 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:26,528 - INFO - 2026-12-20 11:24:26 [FOLLOW] TRACK: progress=0.00m/37.2m seg=0 cross=2.19m alpha=5.9° target=(0.01,1.37) R=24.13 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:26,528 - INFO - 2026-12-20 11:24:26 Turn: LEFT, R: 24.13m, v_L: 1.17 m/s, v_R: 1.10 m/s
+2026-12-20 11:24:26,529 - INFO - 2026-12-20 11:24:26 left_actuator_position: 652 (counts) from v_L 1.174 m/s
+2026-12-20 11:24:26,529 - INFO - 2026-12-20 11:24:26 right_actuator_position: 680 (counts) from v_R 1.100 m/s
+2026-12-20 11:24:26,541 - INFO - Sent actuator positions to RoboClaw → M1 (left): 652, M2 (right): 680 (counts)
+2026-12-20 11:24:26,541 - INFO - 2026-12-20 11:24:26 APPLY → left_pos: 652, right_pos: 680 (counts), v_L: 1.17 m/s, v_R: 1.10 m/s
+2026-12-20 11:24:26,548 - INFO - 2026-12-20 11:24:26 Path tracking needs correction: heading_ok=True (alpha=5.9deg), distance_ok=False (cross=2.195m)
+2026-12-20 11:24:26,717 - INFO - 2026-12-20 11:24:26 [3.4 OBSERVED] current_turn_radius: 3.97m
+2026-12-20 11:24:26,717 - INFO - 2026-12-20 11:24:26 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:26,717 - INFO - 2026-12-20 11:24:26 [3.4 OBSERVED] estimated left/right wheel speeds: 1.005, 1.200 m/s
+2026-12-20 11:24:26,721 - INFO - 2026-12-20 11:24:26 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:26,722 - INFO - 2026-12-20 11:24:26 [FOLLOW] TRACK: progress=0.00m/37.2m seg=0 cross=2.03m alpha=10.1° target=(0.01,1.37) R=32.85 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:26,722 - INFO - 2026-12-20 11:24:26 Turn: LEFT, R: 32.85m, v_L: 1.19 m/s, v_R: 1.10 m/s
+2026-12-20 11:24:26,722 - INFO - 2026-12-20 11:24:26 left_actuator_position: 644 (counts) from v_L 1.195 m/s
+2026-12-20 11:24:26,722 - INFO - 2026-12-20 11:24:26 right_actuator_position: 679 (counts) from v_R 1.103 m/s
+2026-12-20 11:24:26,735 - INFO - Sent actuator positions to RoboClaw → M1 (left): 644, M2 (right): 679 (counts)
+2026-12-20 11:24:26,735 - INFO - 2026-12-20 11:24:26 APPLY → left_pos: 644, right_pos: 679 (counts), v_L: 1.19 m/s, v_R: 1.10 m/s
+2026-12-20 11:24:26,736 - INFO - 2026-12-20 11:24:26 Path tracking needs correction: heading_ok=False (alpha=10.1deg), distance_ok=False (cross=2.026m)
+2026-12-20 11:24:26,921 - INFO - 2026-12-20 11:24:26 [3.4 OBSERVED] current_turn_radius: 3.49m
+2026-12-20 11:24:26,921 - INFO - 2026-12-20 11:24:26 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:26,922 - INFO - 2026-12-20 11:24:26 [3.4 OBSERVED] estimated left/right wheel speeds: 0.932, 1.140 m/s
+2026-12-20 11:24:26,927 - INFO - 2026-12-20 11:24:26 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:26,927 - INFO - 2026-12-20 11:24:26 [FOLLOW] TRACK: progress=0.00m/37.2m seg=0 cross=1.90m alpha=16.0° target=(0.01,1.37) R=52.81 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:26,928 - INFO - 2026-12-20 11:24:26 Turn: LEFT, R: 52.81m, v_L: 1.22 m/s, v_R: 1.09 m/s
+2026-12-20 11:24:26,928 - INFO - 2026-12-20 11:24:26 left_actuator_position: 635 (counts) from v_L 1.218 m/s
+2026-12-20 11:24:26,928 - INFO - 2026-12-20 11:24:26 right_actuator_position: 683 (counts) from v_R 1.093 m/s
+2026-12-20 11:24:26,941 - INFO - Sent actuator positions to RoboClaw → M1 (left): 635, M2 (right): 683 (counts)
+2026-12-20 11:24:26,941 - INFO - 2026-12-20 11:24:26 APPLY → left_pos: 635, right_pos: 683 (counts), v_L: 1.22 m/s, v_R: 1.09 m/s
+2026-12-20 11:24:26,942 - INFO - 2026-12-20 11:24:26 Path tracking needs correction: heading_ok=False (alpha=16.0deg), distance_ok=False (cross=1.896m)
+2026-12-20 11:24:27,124 - INFO - 2026-12-20 11:24:27 [3.4 OBSERVED] current_turn_radius: 3.03m
+2026-12-20 11:24:27,125 - INFO - 2026-12-20 11:24:27 [3.4 OBSERVED] turn_direction: RIGHT
+2026-12-20 11:24:27,125 - INFO - 2026-12-20 11:24:27 [3.4 OBSERVED] estimated left/right wheel speeds: 0.938, 0.744 m/s
+2026-12-20 11:24:27,128 - INFO - 2026-12-20 11:24:27 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:27,129 - INFO - 2026-12-20 11:24:27 [FOLLOW] TRACK: progress=0.00m/37.2m seg=0 cross=1.74m alpha=14.0° target=(0.01,1.37) R=33.46 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:27,129 - INFO - 2026-12-20 11:24:27 Turn: LEFT, R: 33.46m, v_L: 1.19 m/s, v_R: 1.11 m/s
+2026-12-20 11:24:27,129 - INFO - 2026-12-20 11:24:27 left_actuator_position: 644 (counts) from v_L 1.195 m/s
+2026-12-20 11:24:27,129 - INFO - 2026-12-20 11:24:27 right_actuator_position: 677 (counts) from v_R 1.108 m/s
+2026-12-20 11:24:27,141 - INFO - Sent actuator positions to RoboClaw → M1 (left): 644, M2 (right): 677 (counts)
+2026-12-20 11:24:27,141 - INFO - 2026-12-20 11:24:27 APPLY → left_pos: 644, right_pos: 677 (counts), v_L: 1.19 m/s, v_R: 1.11 m/s
+2026-12-20 11:24:27,142 - INFO - 2026-12-20 11:24:27 Path tracking needs correction: heading_ok=False (alpha=14.0deg), distance_ok=False (cross=1.737m)
+2026-12-20 11:24:27,320 - INFO - 2026-12-20 11:24:27 [3.4 OBSERVED] current_turn_radius: 3.05m
+2026-12-20 11:24:27,321 - INFO - 2026-12-20 11:24:27 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:27,321 - INFO - 2026-12-20 11:24:27 [3.4 OBSERVED] estimated left/right wheel speeds: 0.958, 1.206 m/s
+2026-12-20 11:24:27,325 - INFO - 2026-12-20 11:24:27 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:27,326 - INFO - 2026-12-20 11:24:27 [FOLLOW] TRACK: progress=0.00m/37.2m seg=0 cross=1.63m alpha=20.3° target=(0.01,1.37) R=57.41 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:27,326 - INFO - 2026-12-20 11:24:27 Turn: LEFT, R: 57.41m, v_L: 1.22 m/s, v_R: 1.12 m/s
+2026-12-20 11:24:27,326 - INFO - 2026-12-20 11:24:27 left_actuator_position: 634 (counts) from v_L 1.221 m/s
+2026-12-20 11:24:27,326 - INFO - 2026-12-20 11:24:27 right_actuator_position: 673 (counts) from v_R 1.119 m/s
+2026-12-20 11:24:27,338 - INFO - Sent actuator positions to RoboClaw → M1 (left): 634, M2 (right): 673 (counts)
+2026-12-20 11:24:27,338 - INFO - 2026-12-20 11:24:27 APPLY → left_pos: 634, right_pos: 673 (counts), v_L: 1.22 m/s, v_R: 1.12 m/s
+2026-12-20 11:24:27,339 - INFO - 2026-12-20 11:24:27 Path tracking needs correction: heading_ok=False (alpha=20.3deg), distance_ok=False (cross=1.626m)
+2026-12-20 11:24:27,540 - INFO - 2026-12-20 11:24:27 [3.4 OBSERVED] current_turn_radius: 2.70m
+2026-12-20 11:24:27,540 - INFO - 2026-12-20 11:24:27 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:27,540 - INFO - 2026-12-20 11:24:27 [3.4 OBSERVED] estimated left/right wheel speeds: 1.000, 1.298 m/s
+2026-12-20 11:24:27,544 - INFO - 2026-12-20 11:24:27 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:27,545 - INFO - 2026-12-20 11:24:27 [FOLLOW] TRACK: progress=0.00m/37.2m seg=0 cross=1.55m alpha=28.5° target=(0.01,1.37) R=171.46 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:27,545 - INFO - 2026-12-20 11:24:27 Turn: LEFT, R: 171.46m, v_L: 1.24 m/s, v_R: 1.09 m/s
+2026-12-20 11:24:27,545 - INFO - 2026-12-20 11:24:27 left_actuator_position: 625 (counts) from v_L 1.244 m/s
+2026-12-20 11:24:27,545 - INFO - 2026-12-20 11:24:27 right_actuator_position: 685 (counts) from v_R 1.087 m/s
+2026-12-20 11:24:27,558 - INFO - Sent actuator positions to RoboClaw → M1 (left): 625, M2 (right): 685 (counts)
+2026-12-20 11:24:27,559 - INFO - 2026-12-20 11:24:27 APPLY → left_pos: 625, right_pos: 685 (counts), v_L: 1.24 m/s, v_R: 1.09 m/s
+2026-12-20 11:24:27,559 - INFO - 2026-12-20 11:24:27 Path tracking needs correction: heading_ok=False (alpha=28.5deg), distance_ok=False (cross=1.547m)
+2026-12-20 11:24:27,709 - INFO - 2026-12-20 11:24:27 [3.4 OBSERVED] current_turn_radius: 6.40m
+2026-12-20 11:24:27,709 - INFO - 2026-12-20 11:24:27 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:27,710 - INFO - 2026-12-20 11:24:27 [3.4 OBSERVED] estimated left/right wheel speeds: 1.104, 1.232 m/s
+2026-12-20 11:24:27,714 - INFO - 2026-12-20 11:24:27 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:27,715 - INFO - 2026-12-20 11:24:27 [FOLLOW] TRACK: progress=0.00m/37.2m seg=0 cross=1.50m alpha=34.5° target=(0.01,1.37) R=301.51 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:27,715 - INFO - 2026-12-20 11:24:27 Turn: LEFT, R: 301.51m, v_L: 1.25 m/s, v_R: 1.07 m/s
+2026-12-20 11:24:27,715 - INFO - 2026-12-20 11:24:27 left_actuator_position: 623 (counts) from v_L 1.250 m/s
+2026-12-20 11:24:27,715 - INFO - 2026-12-20 11:24:27 right_actuator_position: 693 (counts) from v_R 1.066 m/s
+2026-12-20 11:24:27,728 - INFO - Sent actuator positions to RoboClaw → M1 (left): 623, M2 (right): 693 (counts)
+2026-12-20 11:24:27,729 - INFO - 2026-12-20 11:24:27 APPLY → left_pos: 623, right_pos: 693 (counts), v_L: 1.25 m/s, v_R: 1.07 m/s
+2026-12-20 11:24:27,729 - INFO - 2026-12-20 11:24:27 Path tracking needs correction: heading_ok=False (alpha=34.5deg), distance_ok=False (cross=1.498m)
+2026-12-20 11:24:27,919 - INFO - 2026-12-20 11:24:27 [3.4 OBSERVED] current_turn_radius: 8.59m
+2026-12-20 11:24:27,919 - INFO - 2026-12-20 11:24:27 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:27,919 - INFO - 2026-12-20 11:24:27 [3.4 OBSERVED] estimated left/right wheel speeds: 0.879, 0.954 m/s
+2026-12-20 11:24:27,922 - INFO - 2026-12-20 11:24:27 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:27,922 - INFO - 2026-12-20 11:24:27 [FOLLOW] TRACK: progress=0.00m/37.2m seg=0 cross=1.48m alpha=39.2° target=(0.01,1.37) R=509.11 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:27,922 - INFO - 2026-12-20 11:24:27 Turn: LEFT, R: 509.11m, v_L: 1.25 m/s, v_R: 1.06 m/s
+2026-12-20 11:24:27,922 - INFO - 2026-12-20 11:24:27 left_actuator_position: 622 (counts) from v_L 1.252 m/s
+2026-12-20 11:24:27,922 - INFO - 2026-12-20 11:24:27 right_actuator_position: 694 (counts) from v_R 1.064 m/s
+2026-12-20 11:24:27,935 - INFO - Sent actuator positions to RoboClaw → M1 (left): 622, M2 (right): 694 (counts)
+2026-12-20 11:24:27,936 - INFO - 2026-12-20 11:24:27 APPLY → left_pos: 622, right_pos: 694 (counts), v_L: 1.25 m/s, v_R: 1.06 m/s
+2026-12-20 11:24:27,936 - INFO - 2026-12-20 11:24:27 Path tracking needs correction: heading_ok=False (alpha=39.2deg), distance_ok=False (cross=1.477m)
+2026-12-20 11:24:28,128 - INFO - 2026-12-20 11:24:28 [3.4 OBSERVED] current_turn_radius: 35.65m
+2026-12-20 11:24:28,128 - INFO - 2026-12-20 11:24:28 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:28,128 - INFO - 2026-12-20 11:24:28 [3.4 OBSERVED] estimated left/right wheel speeds: 0.959, 0.978 m/s
+2026-12-20 11:24:28,134 - INFO - 2026-12-20 11:24:28 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:28,135 - INFO - 2026-12-20 11:24:28 [FOLLOW] TRACK: progress=0.00m/37.2m seg=0 cross=1.52m alpha=44.3° target=(0.01,1.37) R=617.87 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:28,135 - INFO - 2026-12-20 11:24:28 Turn: LEFT, R: 617.87m, v_L: 1.25 m/s, v_R: 1.06 m/s
+2026-12-20 11:24:28,135 - INFO - 2026-12-20 11:24:28 left_actuator_position: 622 (counts) from v_L 1.252 m/s
+2026-12-20 11:24:28,135 - INFO - 2026-12-20 11:24:28 right_actuator_position: 694 (counts) from v_R 1.064 m/s
+2026-12-20 11:24:28,135 - INFO - Actuator target unchanged, not re-sent → M1 (left): 622, M2 (right): 694 (counts)
+2026-12-20 11:24:28,135 - INFO - 2026-12-20 11:24:28 APPLY → left_pos: 622, right_pos: 694 (counts), v_L: 1.25 m/s, v_R: 1.06 m/s
+2026-12-20 11:24:28,136 - INFO - 2026-12-20 11:24:28 Path tracking needs correction: heading_ok=False (alpha=44.3deg), distance_ok=False (cross=1.524m)
+2026-12-20 11:24:28,319 - INFO - 2026-12-20 11:24:28 [3.4 OBSERVED] current_turn_radius: 17.94m
+2026-12-20 11:24:28,319 - INFO - 2026-12-20 11:24:28 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:28,320 - INFO - 2026-12-20 11:24:28 [3.4 OBSERVED] estimated left/right wheel speeds: 1.185, 1.232 m/s
+2026-12-20 11:24:28,324 - INFO - 2026-12-20 11:24:28 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:28,325 - INFO - 2026-12-20 11:24:28 [FOLLOW] TRACK: progress=0.33m/37.2m seg=0 cross=1.55m alpha=50.3° target=(0.01,1.37) R=932.73 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:28,325 - INFO - 2026-12-20 11:24:28 Turn: LEFT, R: 932.73m, v_L: 1.25 m/s, v_R: 1.07 m/s
+2026-12-20 11:24:28,325 - INFO - 2026-12-20 11:24:28 left_actuator_position: 621 (counts) from v_L 1.255 m/s
+2026-12-20 11:24:28,325 - INFO - 2026-12-20 11:24:28 right_actuator_position: 692 (counts) from v_R 1.069 m/s
+2026-12-20 11:24:28,338 - INFO - Sent actuator positions to RoboClaw → M1 (left): 621, M2 (right): 692 (counts)
+2026-12-20 11:24:28,339 - INFO - 2026-12-20 11:24:28 APPLY → left_pos: 621, right_pos: 692 (counts), v_L: 1.25 m/s, v_R: 1.07 m/s
+2026-12-20 11:24:28,339 - INFO - 2026-12-20 11:24:28 Path tracking needs correction: heading_ok=False (alpha=50.3deg), distance_ok=False (cross=1.547m)
+2026-12-20 11:24:28,528 - INFO - 2026-12-20 11:24:28 [3.4 OBSERVED] current_turn_radius: 5.00m
+2026-12-20 11:24:28,529 - INFO - 2026-12-20 11:24:28 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:28,529 - INFO - 2026-12-20 11:24:28 [3.4 OBSERVED] estimated left/right wheel speeds: 1.090, 1.254 m/s
+2026-12-20 11:24:28,532 - INFO - 2026-12-20 11:24:28 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:28,532 - INFO - 2026-12-20 11:24:28 [FOLLOW] TRACK: progress=1.37m/37.2m seg=1 cross=1.60m alpha=35.0° target=(0.01,2.70) R=809.70 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:28,532 - INFO - 2026-12-20 11:24:28 Turn: LEFT, R: 809.70m, v_L: 1.25 m/s, v_R: 1.06 m/s
+2026-12-20 11:24:28,532 - INFO - 2026-12-20 11:24:28 left_actuator_position: 621 (counts) from v_L 1.255 m/s
+2026-12-20 11:24:28,532 - INFO - 2026-12-20 11:24:28 right_actuator_position: 696 (counts) from v_R 1.058 m/s
+2026-12-20 11:24:28,545 - INFO - Sent actuator positions to RoboClaw → M1 (left): 621, M2 (right): 696 (counts)
+2026-12-20 11:24:28,545 - INFO - 2026-12-20 11:24:28 APPLY → left_pos: 621, right_pos: 696 (counts), v_L: 1.25 m/s, v_R: 1.06 m/s
+2026-12-20 11:24:28,545 - INFO - 2026-12-20 11:24:28 Path tracking needs correction: heading_ok=False (alpha=35.0deg), distance_ok=False (cross=1.598m)
+2026-12-20 11:24:28,720 - INFO - 2026-12-20 11:24:28 [3.4 OBSERVED] current_turn_radius: 15.19m
+2026-12-20 11:24:28,720 - INFO - 2026-12-20 11:24:28 [3.4 OBSERVED] turn_direction: RIGHT
+2026-12-20 11:24:28,720 - INFO - 2026-12-20 11:24:28 [3.4 OBSERVED] estimated left/right wheel speeds: 1.131, 1.080 m/s
+2026-12-20 11:24:28,725 - INFO - 2026-12-20 11:24:28 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:28,725 - INFO - 2026-12-20 11:24:28 [FOLLOW] TRACK: progress=1.37m/37.2m seg=1 cross=1.61m alpha=37.6° target=(0.01,2.70) R=549.61 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:28,725 - INFO - 2026-12-20 11:24:28 Turn: LEFT, R: 549.61m, v_L: 1.25 m/s, v_R: 1.06 m/s
+2026-12-20 11:24:28,725 - INFO - 2026-12-20 11:24:28 left_actuator_position: 622 (counts) from v_L 1.252 m/s
+2026-12-20 11:24:28,725 - INFO - 2026-12-20 11:24:28 right_actuator_position: 697 (counts) from v_R 1.056 m/s
+2026-12-20 11:24:28,740 - INFO - Sent actuator positions to RoboClaw → M1 (left): 622, M2 (right): 697 (counts)
+2026-12-20 11:24:28,741 - INFO - 2026-12-20 11:24:28 APPLY → left_pos: 622, right_pos: 697 (counts), v_L: 1.25 m/s, v_R: 1.06 m/s
+2026-12-20 11:24:28,741 - INFO - 2026-12-20 11:24:28 Path tracking needs correction: heading_ok=False (alpha=37.6deg), distance_ok=False (cross=1.612m)
+2026-12-20 11:24:28,919 - INFO - 2026-12-20 11:24:28 [3.4 OBSERVED] current_turn_radius: 68.87m
+2026-12-20 11:24:28,919 - INFO - 2026-12-20 11:24:28 [3.4 OBSERVED] turn_direction: RIGHT
+2026-12-20 11:24:28,919 - INFO - 2026-12-20 11:24:28 [3.4 OBSERVED] estimated left/right wheel speeds: 0.946, 0.936 m/s
+2026-12-20 11:24:28,922 - INFO - 2026-12-20 11:24:28 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:28,922 - INFO - 2026-12-20 11:24:28 [FOLLOW] TRACK: progress=1.37m/37.2m seg=1 cross=1.67m alpha=41.5° target=(0.01,2.70) R=527.78 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:28,922 - INFO - 2026-12-20 11:24:28 Turn: LEFT, R: 527.78m, v_L: 1.25 m/s, v_R: 1.07 m/s
+2026-12-20 11:24:28,922 - INFO - 2026-12-20 11:24:28 left_actuator_position: 622 (counts) from v_L 1.252 m/s
+2026-12-20 11:24:28,922 - INFO - 2026-12-20 11:24:28 right_actuator_position: 693 (counts) from v_R 1.066 m/s
+2026-12-20 11:24:28,935 - INFO - Sent actuator positions to RoboClaw → M1 (left): 622, M2 (right): 693 (counts)
+2026-12-20 11:24:28,935 - INFO - 2026-12-20 11:24:28 APPLY → left_pos: 622, right_pos: 693 (counts), v_L: 1.25 m/s, v_R: 1.07 m/s
+2026-12-20 11:24:28,935 - INFO - 2026-12-20 11:24:28 Path tracking needs correction: heading_ok=False (alpha=41.5deg), distance_ok=False (cross=1.671m)
+2026-12-20 11:24:29,130 - INFO - 2026-12-20 11:24:29 [3.4 OBSERVED] current_turn_radius: 12.26m
+2026-12-20 11:24:29,130 - INFO - 2026-12-20 11:24:29 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:29,130 - INFO - 2026-12-20 11:24:29 [3.4 OBSERVED] estimated left/right wheel speeds: 1.262, 1.337 m/s
+2026-12-20 11:24:29,134 - INFO - 2026-12-20 11:24:29 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:29,134 - INFO - 2026-12-20 11:24:29 [FOLLOW] TRACK: progress=1.37m/37.2m seg=1 cross=1.70m alpha=47.4° target=(0.01,2.70) R=1007.48 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:29,134 - INFO - 2026-12-20 11:24:29 Turn: LEFT, R: infm, v_L: 1.26 m/s, v_R: 1.06 m/s
+2026-12-20 11:24:29,134 - INFO - 2026-12-20 11:24:29 left_actuator_position: 620 (counts) from v_L 1.258 m/s
+2026-12-20 11:24:29,134 - INFO - 2026-12-20 11:24:29 right_actuator_position: 694 (counts) from v_R 1.064 m/s
+2026-12-20 11:24:29,146 - INFO - Sent actuator positions to RoboClaw → M1 (left): 620, M2 (right): 694 (counts)
+2026-12-20 11:24:29,146 - INFO - 2026-12-20 11:24:29 APPLY → left_pos: 620, right_pos: 694 (counts), v_L: 1.26 m/s, v_R: 1.06 m/s
+2026-12-20 11:24:29,146 - INFO - 2026-12-20 11:24:29 Path tracking needs correction: heading_ok=False (alpha=47.4deg), distance_ok=False (cross=1.700m)
+2026-12-20 11:24:29,317 - INFO - 2026-12-20 11:24:29 [3.4 OBSERVED] current_turn_radius: 4.30m
+2026-12-20 11:24:29,318 - INFO - 2026-12-20 11:24:29 [3.4 OBSERVED] turn_direction: RIGHT
+2026-12-20 11:24:29,318 - INFO - 2026-12-20 11:24:29 [3.4 OBSERVED] estimated left/right wheel speeds: 0.992, 0.843 m/s
+2026-12-20 11:24:29,322 - INFO - 2026-12-20 11:24:29 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:29,322 - INFO - 2026-12-20 11:24:29 [FOLLOW] TRACK: progress=1.37m/37.2m seg=1 cross=1.77m alpha=50.3° target=(0.01,2.70) R=373.57 LEFT v=1.26 dwell=0.0s
+2026-12-20 11:24:29,322 - INFO - 2026-12-20 11:24:29 Turn: LEFT, R: 373.57m, v_L: 1.25 m/s, v_R: 1.07 m/s
+2026-12-20 11:24:29,322 - INFO - 2026-12-20 11:24:29 left_actuator_position: 623 (counts) from v_L 1.250 m/s
+2026-12-20 11:24:29,322 - INFO - 2026-12-20 11:24:29 right_actuator_position: 691 (counts) from v_R 1.072 m/s
+2026-12-20 11:24:29,335 - INFO - Sent actuator positions to RoboClaw → M1 (left): 623, M2 (right): 691 (counts)
+2026-12-20 11:24:29,335 - INFO - 2026-12-20 11:24:29 APPLY → left_pos: 623, right_pos: 691 (counts), v_L: 1.25 m/s, v_R: 1.07 m/s
+2026-12-20 11:24:29,335 - INFO - 2026-12-20 11:24:29 Path tracking needs correction: heading_ok=False (alpha=50.3deg), distance_ok=False (cross=1.774m)
+2026-12-20 11:24:29,534 - INFO - 2026-12-20 11:24:29 [3.4 OBSERVED] current_turn_radius: 29.03m
+2026-12-20 11:24:29,534 - INFO - 2026-12-20 11:24:29 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:29,534 - INFO - 2026-12-20 11:24:29 [3.4 OBSERVED] estimated left/right wheel speeds: 0.966, 0.989 m/s
+2026-12-20 11:24:29,538 - INFO - 2026-12-20 11:24:29 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:29,538 - INFO - 2026-12-20 11:24:29 [FOLLOW] TRACK: progress=2.70m/37.2m seg=2 cross=1.77m alpha=30.8° target=(-0.07,4.25) R=868.98 LEFT v=1.25 dwell=0.0s
+2026-12-20 11:24:29,538 - INFO - 2026-12-20 11:24:29 Turn: LEFT, R: 868.98m, v_L: 1.24 m/s, v_R: 1.07 m/s
+2026-12-20 11:24:29,538 - INFO - 2026-12-20 11:24:29 left_actuator_position: 625 (counts) from v_L 1.244 m/s
+2026-12-20 11:24:29,538 - INFO - 2026-12-20 11:24:29 right_actuator_position: 690 (counts) from v_R 1.074 m/s
+2026-12-20 11:24:29,552 - INFO - Sent actuator positions to RoboClaw → M1 (left): 625, M2 (right): 690 (counts)
+2026-12-20 11:24:29,552 - INFO - 2026-12-20 11:24:29 APPLY → left_pos: 625, right_pos: 690 (counts), v_L: 1.24 m/s, v_R: 1.07 m/s
+2026-12-20 11:24:29,552 - INFO - 2026-12-20 11:24:29 Path tracking needs correction: heading_ok=False (alpha=30.8deg), distance_ok=False (cross=1.774m)
+2026-12-20 11:24:29,728 - INFO - 2026-12-20 11:24:29 [3.4 OBSERVED] current_turn_radius: 154.82m
+2026-12-20 11:24:29,728 - INFO - 2026-12-20 11:24:29 [3.4 OBSERVED] turn_direction: RIGHT
+2026-12-20 11:24:29,728 - INFO - 2026-12-20 11:24:29 [3.4 OBSERVED] estimated left/right wheel speeds: 0.995, 0.991 m/s
+2026-12-20 11:24:29,734 - INFO - 2026-12-20 11:24:29 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:29,734 - INFO - 2026-12-20 11:24:29 [FOLLOW] TRACK: progress=2.70m/37.2m seg=2 cross=1.80m alpha=33.4° target=(-0.07,4.25) R=847.24 LEFT v=1.25 dwell=0.0s
+2026-12-20 11:24:29,734 - INFO - 2026-12-20 11:24:29 Turn: LEFT, R: 847.24m, v_L: 1.24 m/s, v_R: 1.07 m/s
+2026-12-20 11:24:29,734 - INFO - 2026-12-20 11:24:29 left_actuator_position: 625 (counts) from v_L 1.244 m/s
+2026-12-20 11:24:29,734 - INFO - 2026-12-20 11:24:29 right_actuator_position: 690 (counts) from v_R 1.074 m/s
+2026-12-20 11:24:29,735 - INFO - Actuator target unchanged, not re-sent → M1 (left): 625, M2 (right): 690 (counts)
+2026-12-20 11:24:29,735 - INFO - 2026-12-20 11:24:29 APPLY → left_pos: 625, right_pos: 690 (counts), v_L: 1.24 m/s, v_R: 1.07 m/s
+2026-12-20 11:24:29,735 - INFO - 2026-12-20 11:24:29 Path tracking needs correction: heading_ok=False (alpha=33.4deg), distance_ok=False (cross=1.803m)
+2026-12-20 11:24:29,924 - INFO - 2026-12-20 11:24:29 [3.4 OBSERVED] current_turn_radius: 5.95m
+2026-12-20 11:24:29,924 - INFO - 2026-12-20 11:24:29 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:29,925 - INFO - 2026-12-20 11:24:29 [3.4 OBSERVED] estimated left/right wheel speeds: 1.008, 1.134 m/s
+2026-12-20 11:24:29,928 - INFO - 2026-12-20 11:24:29 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:29,928 - INFO - 2026-12-20 11:24:29 [FOLLOW] TRACK: progress=2.70m/37.2m seg=2 cross=1.86m alpha=38.8° target=(-0.07,4.25) R=4229.40 LEFT v=1.25 dwell=0.0s
+2026-12-20 11:24:29,928 - INFO - 2026-12-20 11:24:29 Turn: LEFT, R: infm, v_L: 1.25 m/s, v_R: 1.07 m/s
+2026-12-20 11:24:29,928 - INFO - 2026-12-20 11:24:29 left_actuator_position: 624 (counts) from v_L 1.247 m/s
+2026-12-20 11:24:29,928 - INFO - 2026-12-20 11:24:29 right_actuator_position: 693 (counts) from v_R 1.066 m/s
+2026-12-20 11:24:29,942 - INFO - Sent actuator positions to RoboClaw → M1 (left): 624, M2 (right): 693 (counts)
+2026-12-20 11:24:29,942 - INFO - 2026-12-20 11:24:29 APPLY → left_pos: 624, right_pos: 693 (counts), v_L: 1.25 m/s, v_R: 1.07 m/s
+2026-12-20 11:24:29,942 - INFO - 2026-12-20 11:24:29 Path tracking needs correction: heading_ok=False (alpha=38.8deg), distance_ok=False (cross=1.862m)
+2026-12-20 11:24:30,139 - INFO - 2026-12-20 11:24:30 [3.4 OBSERVED] current_turn_radius: 18.84m
+2026-12-20 11:24:30,139 - INFO - 2026-12-20 11:24:30 [3.4 OBSERVED] turn_direction: RIGHT
+2026-12-20 11:24:30,139 - INFO - 2026-12-20 11:24:30 [3.4 OBSERVED] estimated left/right wheel speeds: 0.831, 0.801 m/s
+2026-12-20 11:24:30,144 - INFO - 2026-12-20 11:24:30 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:30,144 - INFO - 2026-12-20 11:24:30 [FOLLOW] TRACK: progress=2.70m/37.2m seg=2 cross=1.92m alpha=41.4° target=(-0.07,4.25) R=2516.29 LEFT v=1.25 dwell=0.0s
+2026-12-20 11:24:30,144 - INFO - 2026-12-20 11:24:30 Turn: LEFT, R: infm, v_L: 1.25 m/s, v_R: 1.06 m/s
+2026-12-20 11:24:30,144 - INFO - 2026-12-20 11:24:30 left_actuator_position: 624 (counts) from v_L 1.247 m/s
+2026-12-20 11:24:30,145 - INFO - 2026-12-20 11:24:30 right_actuator_position: 694 (counts) from v_R 1.064 m/s
+2026-12-20 11:24:30,157 - INFO - Sent actuator positions to RoboClaw → M1 (left): 624, M2 (right): 694 (counts)
+2026-12-20 11:24:30,157 - INFO - 2026-12-20 11:24:30 APPLY → left_pos: 624, right_pos: 694 (counts), v_L: 1.25 m/s, v_R: 1.06 m/s
+2026-12-20 11:24:30,157 - INFO - 2026-12-20 11:24:30 Path tracking needs correction: heading_ok=False (alpha=41.4deg), distance_ok=False (cross=1.920m)
+2026-12-20 11:24:30,318 - INFO - 2026-12-20 11:24:30 [3.4 OBSERVED] current_turn_radius: 2.47m
+2026-12-20 11:24:30,318 - INFO - 2026-12-20 11:24:30 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:30,318 - INFO - 2026-12-20 11:24:30 [3.4 OBSERVED] estimated left/right wheel speeds: 0.685, 0.912 m/s
+2026-12-20 11:24:30,324 - INFO - 2026-12-20 11:24:30 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:30,324 - INFO - 2026-12-20 11:24:30 [FOLLOW] TRACK: progress=2.70m/37.2m seg=2 cross=1.99m alpha=48.3° target=(-0.07,4.25) R=4.00 RIGHT v=1.25 dwell=0.0s
+2026-12-20 11:24:30,324 - INFO - 2026-12-20 11:24:30 Turn: RIGHT, R: 4.00m, v_L: 1.25 m/s, v_R: 0.62 m/s
+2026-12-20 11:24:30,324 - INFO - 2026-12-20 11:24:30 [SLEW] command step limited to 100 counts/epoch: 624/862 -> 624/794 (last sent 624/694)
+2026-12-20 11:24:30,325 - INFO - 2026-12-20 11:24:30 left_actuator_position: 624 (counts) from v_L 1.247 m/s
+2026-12-20 11:24:30,325 - INFO - 2026-12-20 11:24:30 right_actuator_position: 794 (counts) from v_R 0.624 m/s
+2026-12-20 11:24:30,338 - INFO - Sent actuator positions to RoboClaw → M1 (left): 624, M2 (right): 794 (counts)
+2026-12-20 11:24:30,338 - INFO - 2026-12-20 11:24:30 APPLY → left_pos: 624, right_pos: 794 (counts), v_L: 1.25 m/s, v_R: 0.62 m/s
+2026-12-20 11:24:30,339 - INFO - 2026-12-20 11:24:30 Path tracking needs correction: heading_ok=False (alpha=48.3deg), distance_ok=False (cross=1.994m)
+2026-12-20 11:24:30,516 - INFO - 2026-12-20 11:24:30 [3.4 OBSERVED] current_turn_radius: 2.30m
+2026-12-20 11:24:30,517 - INFO - 2026-12-20 11:24:30 [3.4 OBSERVED] turn_direction: RIGHT
+2026-12-20 11:24:30,517 - INFO - 2026-12-20 11:24:30 [3.4 OBSERVED] estimated left/right wheel speeds: 0.855, 0.629 m/s
+2026-12-20 11:24:30,521 - INFO - 2026-12-20 11:24:30 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:30,522 - INFO - 2026-12-20 11:24:30 [FOLLOW] TRACK: progress=2.70m/37.2m seg=2 cross=2.01m alpha=47.2° target=(-0.07,4.25) R=1940.36 LEFT v=1.25 dwell=0.0s
+2026-12-20 11:24:30,522 - INFO - 2026-12-20 11:24:30 Turn: LEFT, R: infm, v_L: 1.25 m/s, v_R: 1.06 m/s
+2026-12-20 11:24:30,522 - INFO - 2026-12-20 11:24:30 left_actuator_position: 624 (counts) from v_L 1.247 m/s
+2026-12-20 11:24:30,522 - INFO - 2026-12-20 11:24:30 right_actuator_position: 696 (counts) from v_R 1.058 m/s
+2026-12-20 11:24:30,535 - INFO - Sent actuator positions to RoboClaw → M1 (left): 624, M2 (right): 696 (counts)
+2026-12-20 11:24:30,535 - INFO - 2026-12-20 11:24:30 APPLY → left_pos: 624, right_pos: 696 (counts), v_L: 1.25 m/s, v_R: 1.06 m/s
+2026-12-20 11:24:30,535 - INFO - 2026-12-20 11:24:30 Path tracking needs correction: heading_ok=False (alpha=47.2deg), distance_ok=False (cross=2.008m)
+2026-12-20 11:24:30,722 - INFO - 2026-12-20 11:24:30 [3.4 OBSERVED] current_turn_radius: 5.83m
+2026-12-20 11:24:30,722 - INFO - 2026-12-20 11:24:30 [3.4 OBSERVED] turn_direction: RIGHT
+2026-12-20 11:24:30,722 - INFO - 2026-12-20 11:24:30 [3.4 OBSERVED] estimated left/right wheel speeds: 0.458, 0.406 m/s
+2026-12-20 11:24:30,725 - INFO - 2026-12-20 11:24:30 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:30,726 - INFO - 2026-12-20 11:24:30 [FOLLOW] TRACK: progress=4.26m/37.2m seg=3 cross=2.05m alpha=29.3° target=(-0.12,5.83) R=1128.64 LEFT v=1.43 dwell=0.0s
+2026-12-20 11:24:30,726 - INFO - 2026-12-20 11:24:30 Turn: LEFT, R: infm, v_L: 1.43 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:30,726 - INFO - 2026-12-20 11:24:30 left_actuator_position: 555 (counts) from v_L 1.428 m/s
+2026-12-20 11:24:30,726 - INFO - 2026-12-20 11:24:30 right_actuator_position: 619 (counts) from v_R 1.260 m/s
+2026-12-20 11:24:30,738 - INFO - Sent actuator positions to RoboClaw → M1 (left): 555, M2 (right): 619 (counts)
+2026-12-20 11:24:30,738 - INFO - 2026-12-20 11:24:30 APPLY → left_pos: 555, right_pos: 619 (counts), v_L: 1.43 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:30,738 - INFO - 2026-12-20 11:24:30 Path tracking needs correction: heading_ok=False (alpha=29.3deg), distance_ok=False (cross=2.052m)
+2026-12-20 11:24:30,925 - INFO - 2026-12-20 11:24:30 [3.4 OBSERVED] current_turn_radius: 2.19m
+2026-12-20 11:24:30,925 - INFO - 2026-12-20 11:24:30 [3.4 OBSERVED] turn_direction: RIGHT
+2026-12-20 11:24:30,925 - INFO - 2026-12-20 11:24:30 [3.4 OBSERVED] estimated left/right wheel speeds: 0.288, 0.209 m/s
+2026-12-20 11:24:30,928 - INFO - 2026-12-20 11:24:30 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:30,929 - INFO - 2026-12-20 11:24:30 [FOLLOW] TRACK: progress=4.26m/37.2m seg=3 cross=2.05m alpha=28.4° target=(-0.12,5.83) R=587.12 LEFT v=1.43 dwell=0.0s
+2026-12-20 11:24:30,929 - INFO - 2026-12-20 11:24:30 Turn: LEFT, R: 587.12m, v_L: 1.43 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:30,929 - INFO - 2026-12-20 11:24:30 left_actuator_position: 556 (counts) from v_L 1.425 m/s
+2026-12-20 11:24:30,929 - INFO - 2026-12-20 11:24:30 right_actuator_position: 619 (counts) from v_R 1.260 m/s
+2026-12-20 11:24:30,941 - INFO - Sent actuator positions to RoboClaw → M1 (left): 556, M2 (right): 619 (counts)
+2026-12-20 11:24:30,941 - INFO - 2026-12-20 11:24:30 APPLY → left_pos: 556, right_pos: 619 (counts), v_L: 1.43 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:30,942 - INFO - 2026-12-20 11:24:30 Path tracking needs correction: heading_ok=False (alpha=28.4deg), distance_ok=False (cross=2.049m)
+2026-12-20 11:24:31,123 - INFO - 2026-12-20 11:24:31 [3.4 OBSERVED] current_turn_radius: 4.82m
+2026-12-20 11:24:31,123 - INFO - 2026-12-20 11:24:31 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:31,123 - INFO - 2026-12-20 11:24:31 [3.4 OBSERVED] estimated left/right wheel speeds: 0.190, 0.220 m/s
+2026-12-20 11:24:31,127 - INFO - 2026-12-20 11:24:31 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:31,127 - INFO - 2026-12-20 11:24:31 [FOLLOW] TRACK: progress=4.26m/37.2m seg=3 cross=2.06m alpha=29.4° target=(-0.12,5.83) R=733.10 LEFT v=1.43 dwell=0.0s
+2026-12-20 11:24:31,128 - INFO - 2026-12-20 11:24:31 Turn: LEFT, R: 733.10m, v_L: 1.43 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:31,128 - INFO - 2026-12-20 11:24:31 left_actuator_position: 556 (counts) from v_L 1.425 m/s
+2026-12-20 11:24:31,128 - INFO - 2026-12-20 11:24:31 right_actuator_position: 619 (counts) from v_R 1.260 m/s
+2026-12-20 11:24:31,128 - INFO - Actuator target unchanged, not re-sent → M1 (left): 556, M2 (right): 619 (counts)
+2026-12-20 11:24:31,128 - INFO - 2026-12-20 11:24:31 APPLY → left_pos: 556, right_pos: 619 (counts), v_L: 1.43 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:31,128 - INFO - 2026-12-20 11:24:31 Path tracking needs correction: heading_ok=False (alpha=29.4deg), distance_ok=False (cross=2.061m)
+2026-12-20 11:24:31,318 - INFO - 2026-12-20 11:24:31 [3.4 OBSERVED] current_turn_radius: 3.43m
+2026-12-20 11:24:31,318 - INFO - 2026-12-20 11:24:31 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:31,318 - INFO - 2026-12-20 11:24:31 [3.4 OBSERVED] estimated left/right wheel speeds: 0.271, 0.332 m/s
+2026-12-20 11:24:31,321 - INFO - 2026-12-20 11:24:31 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:31,322 - INFO - 2026-12-20 11:24:31 [FOLLOW] TRACK: progress=4.26m/37.2m seg=3 cross=2.07m alpha=30.9° target=(-0.12,5.83) R=1246.38 LEFT v=1.43 dwell=0.0s
+2026-12-20 11:24:31,322 - INFO - 2026-12-20 11:24:31 Turn: LEFT, R: infm, v_L: 1.43 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:31,322 - INFO - 2026-12-20 11:24:31 left_actuator_position: 555 (counts) from v_L 1.428 m/s
+2026-12-20 11:24:31,322 - INFO - 2026-12-20 11:24:31 right_actuator_position: 619 (counts) from v_R 1.260 m/s
+2026-12-20 11:24:31,335 - INFO - Sent actuator positions to RoboClaw → M1 (left): 555, M2 (right): 619 (counts)
+2026-12-20 11:24:31,335 - INFO - 2026-12-20 11:24:31 APPLY → left_pos: 555, right_pos: 619 (counts), v_L: 1.43 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:31,336 - INFO - 2026-12-20 11:24:31 Path tracking needs correction: heading_ok=False (alpha=30.9deg), distance_ok=False (cross=2.074m)
+2026-12-20 11:24:31,536 - INFO - 2026-12-20 11:24:31 [3.4 OBSERVED] current_turn_radius: 1.03m
+2026-12-20 11:24:31,536 - INFO - 2026-12-20 11:24:31 [3.4 OBSERVED] turn_direction: RIGHT
+2026-12-20 11:24:31,536 - INFO - 2026-12-20 11:24:31 [3.4 OBSERVED] estimated left/right wheel speeds: 0.195, 0.096 m/s
+2026-12-20 11:24:31,538 - INFO - 2026-12-20 11:24:31 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:31,539 - INFO - 2026-12-20 11:24:31 [FOLLOW] TRACK: progress=4.26m/37.2m seg=3 cross=2.07m alpha=29.6° target=(-0.12,5.83) R=524.52 LEFT v=1.43 dwell=0.0s
+2026-12-20 11:24:31,539 - INFO - 2026-12-20 11:24:31 Turn: LEFT, R: 524.52m, v_L: 1.43 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:31,539 - INFO - 2026-12-20 11:24:31 left_actuator_position: 556 (counts) from v_L 1.425 m/s
+2026-12-20 11:24:31,539 - INFO - 2026-12-20 11:24:31 right_actuator_position: 619 (counts) from v_R 1.260 m/s
+2026-12-20 11:24:31,551 - INFO - Sent actuator positions to RoboClaw → M1 (left): 556, M2 (right): 619 (counts)
+2026-12-20 11:24:31,551 - INFO - 2026-12-20 11:24:31 APPLY → left_pos: 556, right_pos: 619 (counts), v_L: 1.43 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:31,552 - INFO - 2026-12-20 11:24:31 Path tracking needs correction: heading_ok=False (alpha=29.6deg), distance_ok=False (cross=2.071m)
+2026-12-20 11:24:31,720 - INFO - 2026-12-20 11:24:31 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:31,720 - INFO - 2026-12-20 11:24:31 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:31,720 - INFO - 2026-12-20 11:24:31 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:31,724 - INFO - 2026-12-20 11:24:31 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:31,725 - INFO - 2026-12-20 11:24:31 [FOLLOW] TRACK: progress=4.26m/37.2m seg=3 cross=2.09m alpha=30.9° target=(-0.12,5.83) R=872.38 LEFT v=1.43 dwell=0.0s
+2026-12-20 11:24:31,725 - INFO - 2026-12-20 11:24:31 Turn: LEFT, R: 872.38m, v_L: 1.43 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:31,725 - INFO - 2026-12-20 11:24:31 left_actuator_position: 556 (counts) from v_L 1.425 m/s
+2026-12-20 11:24:31,725 - INFO - 2026-12-20 11:24:31 right_actuator_position: 619 (counts) from v_R 1.260 m/s
+2026-12-20 11:24:31,725 - INFO - Actuator target unchanged, not re-sent → M1 (left): 556, M2 (right): 619 (counts)
+2026-12-20 11:24:31,726 - INFO - 2026-12-20 11:24:31 APPLY → left_pos: 556, right_pos: 619 (counts), v_L: 1.43 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:31,726 - INFO - 2026-12-20 11:24:31 Path tracking needs correction: heading_ok=False (alpha=30.9deg), distance_ok=False (cross=2.085m)
+2026-12-20 11:24:31,923 - INFO - 2026-12-20 11:24:31 [3.4 OBSERVED] current_turn_radius: 71.36m
+2026-12-20 11:24:31,923 - INFO - 2026-12-20 11:24:31 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:31,923 - INFO - 2026-12-20 11:24:31 [3.4 OBSERVED] estimated left/right wheel speeds: 0.122, 0.123 m/s
+2026-12-20 11:24:31,927 - INFO - 2026-12-20 11:24:31 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:31,928 - INFO - 2026-12-20 11:24:31 [FOLLOW] TRACK: progress=4.26m/37.2m seg=3 cross=2.09m alpha=30.7° target=(-0.12,5.83) R=881.54 LEFT v=1.43 dwell=0.0s
+2026-12-20 11:24:31,928 - INFO - 2026-12-20 11:24:31 Turn: LEFT, R: 881.54m, v_L: 1.43 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:31,928 - INFO - 2026-12-20 11:24:31 left_actuator_position: 556 (counts) from v_L 1.425 m/s
+2026-12-20 11:24:31,928 - INFO - 2026-12-20 11:24:31 right_actuator_position: 619 (counts) from v_R 1.260 m/s
+2026-12-20 11:24:31,928 - INFO - Actuator target unchanged, not re-sent → M1 (left): 556, M2 (right): 619 (counts)
+2026-12-20 11:24:31,928 - INFO - 2026-12-20 11:24:31 APPLY → left_pos: 556, right_pos: 619 (counts), v_L: 1.43 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:31,929 - INFO - 2026-12-20 11:24:31 Path tracking needs correction: heading_ok=False (alpha=30.7deg), distance_ok=False (cross=2.087m)
+2026-12-20 11:24:32,128 - INFO - 2026-12-20 11:24:32 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:32,128 - INFO - 2026-12-20 11:24:32 [3.4 OBSERVED] turn_direction: RIGHT
+2026-12-20 11:24:32,128 - INFO - 2026-12-20 11:24:32 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:32,131 - INFO - 2026-12-20 11:24:32 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:32,132 - INFO - 2026-12-20 11:24:32 [FOLLOW] TRACK: progress=4.26m/37.2m seg=3 cross=2.07m alpha=29.3° target=(-0.12,5.83) R=563.05 LEFT v=1.43 dwell=0.0s
+2026-12-20 11:24:32,132 - INFO - 2026-12-20 11:24:32 Turn: LEFT, R: 563.05m, v_L: 1.43 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:32,132 - INFO - 2026-12-20 11:24:32 left_actuator_position: 556 (counts) from v_L 1.425 m/s
+2026-12-20 11:24:32,132 - INFO - 2026-12-20 11:24:32 right_actuator_position: 619 (counts) from v_R 1.260 m/s
+2026-12-20 11:24:32,132 - INFO - Actuator target unchanged, not re-sent → M1 (left): 556, M2 (right): 619 (counts)
+2026-12-20 11:24:32,132 - INFO - 2026-12-20 11:24:32 APPLY → left_pos: 556, right_pos: 619 (counts), v_L: 1.43 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:32,133 - INFO - 2026-12-20 11:24:32 Path tracking needs correction: heading_ok=False (alpha=29.3deg), distance_ok=False (cross=2.074m)
+2026-12-20 11:24:32,311 - INFO - HEARTBEAT: Loop running, last GPS data 0.0s ago
+2026-12-20 11:24:32,326 - INFO - 2026-12-20 11:24:32 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:32,326 - INFO - 2026-12-20 11:24:32 [3.4 OBSERVED] turn_direction: RIGHT
+2026-12-20 11:24:32,326 - INFO - 2026-12-20 11:24:32 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:32,330 - INFO - 2026-12-20 11:24:32 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:32,331 - INFO - 2026-12-20 11:24:32 [FOLLOW] TRACK: progress=4.26m/37.2m seg=3 cross=2.07m alpha=29.0° target=(-0.12,5.83) R=500.70 LEFT v=1.43 dwell=0.0s
+2026-12-20 11:24:32,331 - INFO - 2026-12-20 11:24:32 Turn: LEFT, R: 500.70m, v_L: 1.43 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:32,331 - INFO - 2026-12-20 11:24:32 left_actuator_position: 556 (counts) from v_L 1.425 m/s
+2026-12-20 11:24:32,331 - INFO - 2026-12-20 11:24:32 right_actuator_position: 619 (counts) from v_R 1.260 m/s
+2026-12-20 11:24:32,331 - INFO - Actuator target unchanged, not re-sent → M1 (left): 556, M2 (right): 619 (counts)
+2026-12-20 11:24:32,331 - INFO - 2026-12-20 11:24:32 APPLY → left_pos: 556, right_pos: 619 (counts), v_L: 1.43 m/s, v_R: 1.26 m/s
+2026-12-20 11:24:32,331 - INFO - 2026-12-20 11:24:32 Path tracking needs correction: heading_ok=False (alpha=29.0deg), distance_ok=False (cross=2.074m)
+2026-12-20 11:24:32,532 - INFO - 2026-12-20 11:24:32 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:32,532 - INFO - 2026-12-20 11:24:32 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:32,532 - INFO - 2026-12-20 11:24:32 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:32,537 - INFO - 2026-12-20 11:24:32 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:32,538 - INFO - 2026-12-20 11:24:32 [FOLLOW] TRACK: progress=4.26m/37.2m seg=3 cross=2.22m alpha=46.2° target=(-0.12,5.83) R=4.00 RIGHT v=1.43 dwell=0.0s
+2026-12-20 11:24:32,538 - INFO - 2026-12-20 11:24:32 Turn: RIGHT, R: 4.00m, v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:32,538 - INFO - 2026-12-20 11:24:32 [SLEW] command step limited to 100 counts/epoch: 555/806 -> 555/719 (last sent 556/619)
+2026-12-20 11:24:32,538 - INFO - 2026-12-20 11:24:32 left_actuator_position: 555 (counts) from v_L 1.428 m/s
+2026-12-20 11:24:32,538 - INFO - 2026-12-20 11:24:32 right_actuator_position: 719 (counts) from v_R 0.770 m/s
+2026-12-20 11:24:32,551 - INFO - Sent actuator positions to RoboClaw → M1 (left): 555, M2 (right): 719 (counts)
+2026-12-20 11:24:32,551 - INFO - 2026-12-20 11:24:32 APPLY → left_pos: 555, right_pos: 719 (counts), v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:32,552 - INFO - 2026-12-20 11:24:32 Path tracking needs correction: heading_ok=False (alpha=46.2deg), distance_ok=False (cross=2.215m)
+2026-12-20 11:24:32,736 - INFO - 2026-12-20 11:24:32 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:32,736 - INFO - 2026-12-20 11:24:32 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:32,736 - INFO - 2026-12-20 11:24:32 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:32,740 - INFO - 2026-12-20 11:24:32 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:32,741 - INFO - 2026-12-20 11:24:32 [FOLLOW] TRACK: progress=4.26m/37.2m seg=3 cross=2.22m alpha=46.5° target=(-0.12,5.83) R=4.00 RIGHT v=1.43 dwell=0.0s
+2026-12-20 11:24:32,741 - INFO - 2026-12-20 11:24:32 Turn: RIGHT, R: 4.00m, v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:32,741 - INFO - 2026-12-20 11:24:32 left_actuator_position: 555 (counts) from v_L 1.428 m/s
+2026-12-20 11:24:32,741 - INFO - 2026-12-20 11:24:32 right_actuator_position: 806 (counts) from v_R 0.770 m/s
+2026-12-20 11:24:32,754 - INFO - Sent actuator positions to RoboClaw → M1 (left): 555, M2 (right): 806 (counts)
+2026-12-20 11:24:32,755 - INFO - 2026-12-20 11:24:32 APPLY → left_pos: 555, right_pos: 806 (counts), v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:32,755 - INFO - 2026-12-20 11:24:32 Path tracking needs correction: heading_ok=False (alpha=46.5deg), distance_ok=False (cross=2.215m)
+2026-12-20 11:24:32,940 - INFO - 2026-12-20 11:24:32 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:32,940 - INFO - 2026-12-20 11:24:32 [3.4 OBSERVED] turn_direction: RIGHT
+2026-12-20 11:24:32,940 - INFO - 2026-12-20 11:24:32 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:32,944 - INFO - 2026-12-20 11:24:32 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:32,944 - INFO - 2026-12-20 11:24:32 [FOLLOW] TRACK: progress=4.26m/37.2m seg=3 cross=2.22m alpha=46.3° target=(-0.12,5.83) R=4.00 RIGHT v=1.43 dwell=0.0s
+2026-12-20 11:24:32,944 - INFO - 2026-12-20 11:24:32 Turn: RIGHT, R: 4.00m, v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:32,944 - INFO - 2026-12-20 11:24:32 left_actuator_position: 555 (counts) from v_L 1.428 m/s
+2026-12-20 11:24:32,944 - INFO - 2026-12-20 11:24:32 right_actuator_position: 806 (counts) from v_R 0.770 m/s
+2026-12-20 11:24:32,944 - INFO - Actuator target unchanged, not re-sent → M1 (left): 555, M2 (right): 806 (counts)
+2026-12-20 11:24:32,945 - INFO - 2026-12-20 11:24:32 APPLY → left_pos: 555, right_pos: 806 (counts), v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:32,945 - INFO - 2026-12-20 11:24:32 Path tracking needs correction: heading_ok=False (alpha=46.3deg), distance_ok=False (cross=2.215m)
+2026-12-20 11:24:33,145 - INFO - 2026-12-20 11:24:33 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:33,145 - INFO - 2026-12-20 11:24:33 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:33,145 - INFO - 2026-12-20 11:24:33 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:33,150 - INFO - 2026-12-20 11:24:33 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:33,151 - INFO - 2026-12-20 11:24:33 [FOLLOW] TRACK: progress=4.26m/37.2m seg=3 cross=2.23m alpha=46.7° target=(-0.12,5.83) R=4.00 RIGHT v=1.43 dwell=0.0s
+2026-12-20 11:24:33,151 - INFO - 2026-12-20 11:24:33 Turn: RIGHT, R: 4.00m, v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:33,151 - INFO - 2026-12-20 11:24:33 left_actuator_position: 555 (counts) from v_L 1.428 m/s
+2026-12-20 11:24:33,151 - INFO - 2026-12-20 11:24:33 right_actuator_position: 806 (counts) from v_R 0.770 m/s
+2026-12-20 11:24:33,151 - INFO - Actuator target unchanged, not re-sent → M1 (left): 555, M2 (right): 806 (counts)
+2026-12-20 11:24:33,151 - INFO - 2026-12-20 11:24:33 APPLY → left_pos: 555, right_pos: 806 (counts), v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:33,152 - INFO - 2026-12-20 11:24:33 Path tracking needs correction: heading_ok=False (alpha=46.7deg), distance_ok=False (cross=2.230m)
+2026-12-20 11:24:33,339 - INFO - 2026-12-20 11:24:33 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:33,339 - INFO - 2026-12-20 11:24:33 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:33,339 - INFO - 2026-12-20 11:24:33 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:33,342 - INFO - 2026-12-20 11:24:33 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:33,342 - INFO - 2026-12-20 11:24:33 [FOLLOW] TRACK: progress=4.26m/37.2m seg=3 cross=2.23m alpha=47.3° target=(-0.12,5.83) R=4.00 RIGHT v=1.43 dwell=0.0s
+2026-12-20 11:24:33,342 - INFO - 2026-12-20 11:24:33 Turn: RIGHT, R: 4.00m, v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:33,342 - INFO - 2026-12-20 11:24:33 left_actuator_position: 555 (counts) from v_L 1.428 m/s
+2026-12-20 11:24:33,342 - INFO - 2026-12-20 11:24:33 right_actuator_position: 806 (counts) from v_R 0.770 m/s
+2026-12-20 11:24:33,343 - INFO - Actuator target unchanged, not re-sent → M1 (left): 555, M2 (right): 806 (counts)
+2026-12-20 11:24:33,343 - INFO - 2026-12-20 11:24:33 APPLY → left_pos: 555, right_pos: 806 (counts), v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:33,343 - INFO - 2026-12-20 11:24:33 Path tracking needs correction: heading_ok=False (alpha=47.3deg), distance_ok=False (cross=2.230m)
+2026-12-20 11:24:33,557 - INFO - 2026-12-20 11:24:33 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:33,557 - INFO - 2026-12-20 11:24:33 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:33,557 - INFO - 2026-12-20 11:24:33 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:33,563 - INFO - 2026-12-20 11:24:33 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:33,563 - INFO - 2026-12-20 11:24:33 [FOLLOW] TRACK: progress=4.26m/37.2m seg=3 cross=2.24m alpha=47.9° target=(-0.12,5.83) R=4.00 RIGHT v=1.43 dwell=0.0s
+2026-12-20 11:24:33,563 - INFO - 2026-12-20 11:24:33 Turn: RIGHT, R: 4.00m, v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:33,563 - INFO - 2026-12-20 11:24:33 left_actuator_position: 555 (counts) from v_L 1.428 m/s
+2026-12-20 11:24:33,563 - INFO - 2026-12-20 11:24:33 right_actuator_position: 806 (counts) from v_R 0.770 m/s
+2026-12-20 11:24:33,563 - INFO - Actuator target unchanged, not re-sent → M1 (left): 555, M2 (right): 806 (counts)
+2026-12-20 11:24:33,563 - INFO - 2026-12-20 11:24:33 APPLY → left_pos: 555, right_pos: 806 (counts), v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:33,564 - INFO - 2026-12-20 11:24:33 Path tracking needs correction: heading_ok=False (alpha=47.9deg), distance_ok=False (cross=2.244m)
+2026-12-20 11:24:33,739 - INFO - 2026-12-20 11:24:33 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:33,739 - INFO - 2026-12-20 11:24:33 [3.4 OBSERVED] turn_direction: RIGHT
+2026-12-20 11:24:33,739 - INFO - 2026-12-20 11:24:33 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:33,742 - INFO - 2026-12-20 11:24:33 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:33,742 - INFO - 2026-12-20 11:24:33 [FOLLOW] TRACK: progress=4.26m/37.2m seg=3 cross=2.24m alpha=47.8° target=(-0.12,5.83) R=4.00 RIGHT v=1.43 dwell=0.0s
+2026-12-20 11:24:33,742 - INFO - 2026-12-20 11:24:33 Turn: RIGHT, R: 4.00m, v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:33,742 - INFO - 2026-12-20 11:24:33 left_actuator_position: 555 (counts) from v_L 1.428 m/s
+2026-12-20 11:24:33,742 - INFO - 2026-12-20 11:24:33 right_actuator_position: 806 (counts) from v_R 0.770 m/s
+2026-12-20 11:24:33,743 - INFO - Actuator target unchanged, not re-sent → M1 (left): 555, M2 (right): 806 (counts)
+2026-12-20 11:24:33,743 - INFO - 2026-12-20 11:24:33 APPLY → left_pos: 555, right_pos: 806 (counts), v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:33,743 - INFO - 2026-12-20 11:24:33 Path tracking needs correction: heading_ok=False (alpha=47.8deg), distance_ok=False (cross=2.244m)
+2026-12-20 11:24:33,922 - INFO - 2026-12-20 11:24:33 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:33,922 - INFO - 2026-12-20 11:24:33 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:33,922 - INFO - 2026-12-20 11:24:33 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:33,925 - INFO - 2026-12-20 11:24:33 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:33,925 - INFO - 2026-12-20 11:24:33 [FOLLOW] TRACK: progress=4.26m/37.2m seg=3 cross=2.25m alpha=47.9° target=(-0.12,5.83) R=4.00 RIGHT v=1.43 dwell=0.0s
+2026-12-20 11:24:33,926 - INFO - 2026-12-20 11:24:33 Turn: RIGHT, R: 4.00m, v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:33,926 - INFO - 2026-12-20 11:24:33 left_actuator_position: 555 (counts) from v_L 1.428 m/s
+2026-12-20 11:24:33,926 - INFO - 2026-12-20 11:24:33 right_actuator_position: 806 (counts) from v_R 0.770 m/s
+2026-12-20 11:24:33,938 - INFO - Sent actuator positions to RoboClaw → M1 (left): 555, M2 (right): 806 (counts)
+2026-12-20 11:24:33,938 - INFO - 2026-12-20 11:24:33 APPLY → left_pos: 555, right_pos: 806 (counts), v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:33,938 - INFO - 2026-12-20 11:24:33 Path tracking needs correction: heading_ok=False (alpha=47.9deg), distance_ok=False (cross=2.245m)
+2026-12-20 11:24:34,161 - INFO - 2026-12-20 11:24:34 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:34,162 - INFO - 2026-12-20 11:24:34 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:34,162 - INFO - 2026-12-20 11:24:34 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:34,165 - INFO - 2026-12-20 11:24:34 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:34,165 - INFO - 2026-12-20 11:24:34 [FOLLOW] TRACK: progress=4.26m/37.2m seg=3 cross=2.24m alpha=48.3° target=(-0.12,5.83) R=4.00 RIGHT v=1.43 dwell=0.0s
+2026-12-20 11:24:34,166 - INFO - 2026-12-20 11:24:34 Turn: RIGHT, R: 4.00m, v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:34,166 - INFO - 2026-12-20 11:24:34 left_actuator_position: 555 (counts) from v_L 1.428 m/s
+2026-12-20 11:24:34,166 - INFO - 2026-12-20 11:24:34 right_actuator_position: 806 (counts) from v_R 0.770 m/s
+2026-12-20 11:24:34,166 - INFO - Actuator target unchanged, not re-sent → M1 (left): 555, M2 (right): 806 (counts)
+2026-12-20 11:24:34,166 - INFO - 2026-12-20 11:24:34 APPLY → left_pos: 555, right_pos: 806 (counts), v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:34,167 - INFO - 2026-12-20 11:24:34 Path tracking needs correction: heading_ok=False (alpha=48.3deg), distance_ok=False (cross=2.244m)
+2026-12-20 11:24:34,350 - INFO - 2026-12-20 11:24:34 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:34,351 - INFO - 2026-12-20 11:24:34 [3.4 OBSERVED] turn_direction: RIGHT
+2026-12-20 11:24:34,351 - INFO - 2026-12-20 11:24:34 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:34,354 - INFO - 2026-12-20 11:24:34 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:34,354 - INFO - 2026-12-20 11:24:34 [FOLLOW] TRACK: progress=4.26m/37.2m seg=3 cross=2.25m alpha=47.7° target=(-0.12,5.83) R=4.00 RIGHT v=1.43 dwell=0.0s
+2026-12-20 11:24:34,354 - INFO - 2026-12-20 11:24:34 Turn: RIGHT, R: 4.00m, v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:34,355 - INFO - 2026-12-20 11:24:34 left_actuator_position: 555 (counts) from v_L 1.428 m/s
+2026-12-20 11:24:34,355 - INFO - 2026-12-20 11:24:34 right_actuator_position: 806 (counts) from v_R 0.770 m/s
+2026-12-20 11:24:34,355 - INFO - Actuator target unchanged, not re-sent → M1 (left): 555, M2 (right): 806 (counts)
+2026-12-20 11:24:34,355 - INFO - 2026-12-20 11:24:34 APPLY → left_pos: 555, right_pos: 806 (counts), v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:34,355 - INFO - 2026-12-20 11:24:34 Path tracking needs correction: heading_ok=False (alpha=47.7deg), distance_ok=False (cross=2.245m)
+2026-12-20 11:24:34,566 - INFO - 2026-12-20 11:24:34 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:34,566 - INFO - 2026-12-20 11:24:34 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:34,567 - INFO - 2026-12-20 11:24:34 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:34,571 - INFO - 2026-12-20 11:24:34 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:34,571 - INFO - 2026-12-20 11:24:34 [FOLLOW] TRACK: progress=4.26m/37.2m seg=3 cross=2.25m alpha=48.1° target=(-0.12,5.83) R=4.00 RIGHT v=1.43 dwell=0.0s
+2026-12-20 11:24:34,572 - INFO - 2026-12-20 11:24:34 Turn: RIGHT, R: 4.00m, v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:34,572 - INFO - 2026-12-20 11:24:34 left_actuator_position: 555 (counts) from v_L 1.428 m/s
+2026-12-20 11:24:34,572 - INFO - 2026-12-20 11:24:34 right_actuator_position: 806 (counts) from v_R 0.770 m/s
+2026-12-20 11:24:34,572 - INFO - Actuator target unchanged, not re-sent → M1 (left): 555, M2 (right): 806 (counts)
+2026-12-20 11:24:34,572 - INFO - 2026-12-20 11:24:34 APPLY → left_pos: 555, right_pos: 806 (counts), v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:34,572 - INFO - 2026-12-20 11:24:34 Path tracking needs correction: heading_ok=False (alpha=48.1deg), distance_ok=False (cross=2.245m)
+2026-12-20 11:24:34,742 - INFO - 2026-12-20 11:24:34 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:34,742 - INFO - 2026-12-20 11:24:34 [3.4 OBSERVED] turn_direction: RIGHT
+2026-12-20 11:24:34,743 - INFO - 2026-12-20 11:24:34 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:34,745 - INFO - 2026-12-20 11:24:34 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:34,745 - INFO - 2026-12-20 11:24:34 [FOLLOW] TRACK: progress=4.26m/37.2m seg=3 cross=2.23m alpha=47.2° target=(-0.12,5.83) R=4.00 RIGHT v=1.43 dwell=0.0s
+2026-12-20 11:24:34,746 - INFO - 2026-12-20 11:24:34 Turn: RIGHT, R: 4.00m, v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:34,746 - INFO - 2026-12-20 11:24:34 left_actuator_position: 555 (counts) from v_L 1.428 m/s
+2026-12-20 11:24:34,746 - INFO - 2026-12-20 11:24:34 right_actuator_position: 806 (counts) from v_R 0.770 m/s
+2026-12-20 11:24:34,746 - INFO - Actuator target unchanged, not re-sent → M1 (left): 555, M2 (right): 806 (counts)
+2026-12-20 11:24:34,746 - INFO - 2026-12-20 11:24:34 APPLY → left_pos: 555, right_pos: 806 (counts), v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:34,746 - INFO - 2026-12-20 11:24:34 Path tracking needs correction: heading_ok=False (alpha=47.2deg), distance_ok=False (cross=2.232m)
+2026-12-20 11:24:34,957 - INFO - 2026-12-20 11:24:34 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:34,957 - INFO - 2026-12-20 11:24:34 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:34,957 - INFO - 2026-12-20 11:24:34 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:34,961 - INFO - 2026-12-20 11:24:34 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:34,962 - INFO - 2026-12-20 11:24:34 [FOLLOW] TRACK: progress=4.26m/37.2m seg=3 cross=2.23m alpha=47.4° target=(-0.12,5.83) R=4.00 RIGHT v=1.43 dwell=0.0s
+2026-12-20 11:24:34,962 - INFO - 2026-12-20 11:24:34 Turn: RIGHT, R: 4.00m, v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:34,962 - INFO - 2026-12-20 11:24:34 left_actuator_position: 555 (counts) from v_L 1.428 m/s
+2026-12-20 11:24:34,962 - INFO - 2026-12-20 11:24:34 right_actuator_position: 806 (counts) from v_R 0.770 m/s
+2026-12-20 11:24:34,975 - INFO - Sent actuator positions to RoboClaw → M1 (left): 555, M2 (right): 806 (counts)
+2026-12-20 11:24:34,975 - INFO - 2026-12-20 11:24:34 APPLY → left_pos: 555, right_pos: 806 (counts), v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:34,975 - INFO - 2026-12-20 11:24:34 Path tracking needs correction: heading_ok=False (alpha=47.4deg), distance_ok=False (cross=2.232m)
+2026-12-20 11:24:35,171 - INFO - 2026-12-20 11:24:35 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:35,172 - INFO - 2026-12-20 11:24:35 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:35,172 - INFO - 2026-12-20 11:24:35 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:35,175 - INFO - 2026-12-20 11:24:35 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:35,176 - INFO - 2026-12-20 11:24:35 [FOLLOW] TRACK: progress=4.26m/37.2m seg=3 cross=2.23m alpha=47.4° target=(-0.12,5.83) R=4.00 RIGHT v=1.43 dwell=0.0s
+2026-12-20 11:24:35,176 - INFO - 2026-12-20 11:24:35 Turn: RIGHT, R: 4.00m, v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:35,176 - INFO - 2026-12-20 11:24:35 left_actuator_position: 555 (counts) from v_L 1.428 m/s
+2026-12-20 11:24:35,176 - INFO - 2026-12-20 11:24:35 right_actuator_position: 806 (counts) from v_R 0.770 m/s
+2026-12-20 11:24:35,176 - INFO - Actuator target unchanged, not re-sent → M1 (left): 555, M2 (right): 806 (counts)
+2026-12-20 11:24:35,176 - INFO - 2026-12-20 11:24:35 APPLY → left_pos: 555, right_pos: 806 (counts), v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:35,176 - INFO - 2026-12-20 11:24:35 Path tracking needs correction: heading_ok=False (alpha=47.4deg), distance_ok=False (cross=2.232m)
+2026-12-20 11:24:35,349 - INFO - 2026-12-20 11:24:35 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:35,349 - INFO - 2026-12-20 11:24:35 [3.4 OBSERVED] turn_direction: RIGHT
+2026-12-20 11:24:35,349 - INFO - 2026-12-20 11:24:35 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:35,354 - INFO - 2026-12-20 11:24:35 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:35,354 - INFO - 2026-12-20 11:24:35 [FOLLOW] TRACK: progress=4.26m/37.2m seg=3 cross=2.23m alpha=47.1° target=(-0.12,5.83) R=4.00 RIGHT v=1.43 dwell=0.0s
+2026-12-20 11:24:35,354 - INFO - 2026-12-20 11:24:35 Turn: RIGHT, R: 4.00m, v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:35,355 - INFO - 2026-12-20 11:24:35 left_actuator_position: 555 (counts) from v_L 1.428 m/s
+2026-12-20 11:24:35,355 - INFO - 2026-12-20 11:24:35 right_actuator_position: 806 (counts) from v_R 0.770 m/s
+2026-12-20 11:24:35,355 - INFO - Actuator target unchanged, not re-sent → M1 (left): 555, M2 (right): 806 (counts)
+2026-12-20 11:24:35,355 - INFO - 2026-12-20 11:24:35 APPLY → left_pos: 555, right_pos: 806 (counts), v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:35,355 - INFO - 2026-12-20 11:24:35 Path tracking needs correction: heading_ok=False (alpha=47.1deg), distance_ok=False (cross=2.232m)
+2026-12-20 11:24:35,555 - INFO - 2026-12-20 11:24:35 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:35,555 - INFO - 2026-12-20 11:24:35 [3.4 OBSERVED] turn_direction: LEFT
+2026-12-20 11:24:35,555 - INFO - 2026-12-20 11:24:35 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:35,558 - INFO - 2026-12-20 11:24:35 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:35,559 - INFO - 2026-12-20 11:24:35 [FOLLOW] TRACK: progress=4.26m/37.2m seg=3 cross=2.25m alpha=47.4° target=(-0.12,5.83) R=4.00 RIGHT v=1.43 dwell=0.0s
+2026-12-20 11:24:35,559 - INFO - 2026-12-20 11:24:35 Turn: RIGHT, R: 4.00m, v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:35,559 - INFO - 2026-12-20 11:24:35 left_actuator_position: 555 (counts) from v_L 1.428 m/s
+2026-12-20 11:24:35,559 - INFO - 2026-12-20 11:24:35 right_actuator_position: 806 (counts) from v_R 0.770 m/s
+2026-12-20 11:24:35,559 - INFO - Actuator target unchanged, not re-sent → M1 (left): 555, M2 (right): 806 (counts)
+2026-12-20 11:24:35,559 - INFO - 2026-12-20 11:24:35 APPLY → left_pos: 555, right_pos: 806 (counts), v_L: 1.43 m/s, v_R: 0.77 m/s
+2026-12-20 11:24:35,559 - INFO - 2026-12-20 11:24:35 Path tracking needs correction: heading_ok=False (alpha=47.4deg), distance_ok=False (cross=2.246m)
+2026-12-20 11:24:35,727 - INFO - 2026-12-20 11:24:35 [3.4 OBSERVED] current_turn_radius: infm
+2026-12-20 11:24:35,727 - INFO - 2026-12-20 11:24:35 [3.4 OBSERVED] turn_direction: RIGHT
+2026-12-20 11:24:35,727 - INFO - 2026-12-20 11:24:35 [3.4 OBSERVED] estimated left/right wheel speeds: nan, nan m/s
+2026-12-20 11:24:35,730 - INFO - 2026-12-20 11:24:35 [STATE] Current state: FOLLOWING_PATH
+2026-12-20 11:24:35,730 - ERROR - 2026-12-20 11:24:35 [FOLLOW] SAFETY ABORT: no progress for 25 epochs (progress 4.26m, cross-track 2.25m)
+2026-12-20 11:24:35,742 - INFO - Actuators commanded to neutral (1100) -- Follower safety abort
+2026-12-20 11:24:35,758 - INFO - Actuators commanded to neutral (1100) -- Repeat exit - returning to neutral
+2026-12-20 11:24:37,078 - INFO - Shutdown: actuators confirmed at neutral (Repeat exit - returning to neutral)
+2026-12-20 11:24:37,247 - INFO - [YAW] end of run: pull estimate -0.1010 rad/s (started +0.0000), adapted on 32 epochs, as-built fallback on 0 epochs, saved to config.json
+2026-12-20 11:24:37,248 - INFO - GREEN_LED GPIO cleaned up successfully
+2026-12-20 11:24:37,248 - INFO - Run summary: GNSS pairing: 68 epochs paired by time tag, 0 mismatched pairs rejected, 0 paired by arrival order (no usable time tag)
+2026-12-20 11:24:37,248 - INFO - Run summary: 0 epoch(s) ridden through
+2026-12-20 11:24:37,248 - INFO - Run summary: 0 hold(s) began after the first driven epoch
+2026-12-20 11:24:37,248 - INFO - Run summary: 0 shaped hold stop(s) started
+2026-12-20 11:24:37,248 - INFO - Run ended: exit code 4 (follower safety abort): no progress for 25 epochs (progress 4.26m, cross-track 2.25m)

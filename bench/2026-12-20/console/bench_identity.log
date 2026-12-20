@@ -1,0 +1,44 @@
+SAFETY PRECONDITIONS - all of them, every time:
+  1. ENGINE OFF.  This test is never run with the engine running.  (If the
+     RoboClaw only has power with the key on: key on, engine NOT started.)
+  2. Mower on stands with the drive wheels clear of the ground, OR both
+     actuators unpinned from the hydro control arms.
+  3. Blades off (PTO disengaged).
+  4. One person at the kill switch / battery disconnect for the whole test,
+     watching the actuators, hands clear of the linkages.
+  5. selectMode.py is NOT running (it holds the RoboClaw at start-up and
+     launches Repeat on a key press):  sudo pkill -f selectMode.py
+  6. Ctrl-C at any time commands neutral (1100) and verifies it by read-back.
+The actuators will move over their full travel (420..1450 counts).
+
+Type GO and press Enter to start (anything else aborts): [constants] GPS (Rover F9P): auto-detected /dev/serial/by-id/usb-u-blox_AG_-_www.u-blox.com_u-blox_GNSS_receiver-if00
+[constants] RoboClaw: auto-detected /dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x15A-if00
+
+=== identity ===
+RoboClaw identity dump
+taken: 2026-12-20 11:08:11
+port: /dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x15A-if00
+address: 0x80
+
+firmware version:                                              (1, 'USB Roboclaw 2x15a v4.4.3\n')
+M1 position PID (ok, Kp, Ki, Kd, KiMax, deadzone, min, max):   [1, 5.5, 0.0, 0.0, 0, 0, 420, 1450]
+M2 position PID (ok, Kp, Ki, Kd, KiMax, deadzone, min, max):   [1, 5.5, 0.0, 0.0, 0, 0, 420, 1450]
+M1 velocity PID (ok, Kp, Ki, Kd, QPPS):                        [1, 0.0, 0.0, 0.0, 480]
+M2 velocity PID (ok, Kp, Ki, Kd, QPPS):                        [1, 0.0, 0.0, 0.0, 480]
+encoder modes (ok, M1, M2; bit 7 = absolute/analog):           (1, 65, 65)
+config word (ok, value):                                       (1, 163)
+error/status word (ok, value):                                 (1, 536870912)
+main battery (ok, tenths of a volt):                           (1, 121)
+logic battery (ok, tenths of a volt):                          (1, 0)
+buffers (ok, M1, M2; 128 = empty, 0 = executing, n = n waiting): (1, 128, 128)
+encoder M1 (ok, counts, status):                               (1, 1093, 128)
+encoder M2 (ok, counts, status):                               (1, 1096, 130)
+motor currents (ok, M1, M2; 10 mA units):                      (1, 0, 0)
+M1 max current:                                                (1, 2998)
+M2 max current:                                                (1, 2998)
+temperature (ok, tenths of a degree C):                        (1, 123)
+main battery limits (ok, min, max):                            (0, 0, 0)
+pin functions (ok, S3, S4, S5):                                (0, 0)
+duty dead band (ok, min, max):                                 (0, 0, 0)
+serial timeout, command 15 (ok, 100 ms units; may be unsupported): (1, 0)
+written to /home/dali/Documents/ReMow-Rover-Tests/bench/results/roboclaw_identity_20261220-110811.txt

@@ -1,0 +1,53 @@
+SAFETY PRECONDITIONS - all of them, every time:
+  1. ENGINE OFF.  This test is never run with the engine running.  (If the
+     RoboClaw only has power with the key on: key on, engine NOT started.)
+  2. Mower on stands with the drive wheels clear of the ground, OR both
+     actuators unpinned from the hydro control arms.
+  3. Blades off (PTO disengaged).
+  4. One person at the kill switch / battery disconnect for the whole test,
+     watching the actuators, hands clear of the linkages.
+  5. selectMode.py is NOT running (it holds the RoboClaw at start-up and
+     launches Repeat on a key press):  sudo pkill -f selectMode.py
+  6. Ctrl-C at any time commands neutral (1100) and verifies it by read-back.
+The actuators will move over their full travel (420..1450 counts).
+
+Type GO and press Enter to start (anything else aborts): [constants] GPS (Rover F9P): auto-detected /dev/serial/by-id/usb-u-blox_AG_-_www.u-blox.com_u-blox_GNSS_receiver-if00
+[constants] RoboClaw: auto-detected /dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x15A-if00
+
+=== alternate ===
+sub-test alternate: 2 phase(s), about 24 s.  Logging to /home/dali/Documents/ReMow-Rover-Tests/bench/results/roboclaw_alternate_20261220-111223.csv
+  phase buffer0                rep 1: settle at 700/700, 16 command(s), 10.0 s
+  phase buffer1                rep 1: settle at 700/700, 16 command(s), 10.0 s
+neutral commanded (Buffer=1) and VERIFIED in 1.01 s: read-back (1089, 1093)
+analysis of /home/dali/Documents/ReMow-Rover-Tests/bench/results/roboclaw_alternate_20261220-111223.csv
+test: alternate
+expected: queue: keeps oscillating for seconds, buffer count rising; pre-empt: settles within about 0.5 s
+poll rate achieved (slowest phase): 99 Hz
+  buffer0          rep 1 M1: settled 5.24 s after the last command, swing later than 0.5 s after it 178 counts, buffer depth max 137 -> QUEUE
+  buffer0          rep 1 M2: settled 5.18 s after the last command, swing later than 0.5 s after it 190 counts, buffer depth max 137 -> QUEUE
+  buffer1          rep 1 M1: settled 0.37 s after the last command, swing later than 0.5 s after it 6 counts, buffer depth max 0 -> PREEMPT
+  buffer1          rep 1 M2: settled 0.27 s after the last command, swing later than 0.5 s after it 3 counts, buffer depth max 129 -> PREEMPT
+
+Buffer=0 phases: QUEUE
+Buffer=1 phases: PREEMPT
+VERDICT: PASS
+
+thresholds used:
+  alt_preempt_settle_max_s     1.0
+  alt_queue_settle_min_s       2.0
+  neutral_tol_counts           60
+  poll_hz_min                  50.0
+  pulse_arrival_peak_min       900
+  pulse_preempt_peak_max       640
+  pulse_queue_peak_min         700
+  queue_depth_min              1
+  replay_away_counts           20
+  replay_away_epochs_min       3
+  replay_backlog_depth_min     2
+  replay_field_rms_ok          40
+  resend_ok_ratio_max          1.25
+  resend_restart_ratio_min     1.6
+  settle_tol_counts            20
+  stop_preempt_min_pos         950
+  stop_queue_max_pos           850
+  travel_tol_counts            40

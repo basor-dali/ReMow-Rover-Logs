@@ -1,0 +1,85 @@
+2026-12-20 11:19:50,345 - INFO - Constants module loaded successfully
+2026-12-20 11:19:50,352 - INFO - RoboClaw opened on /dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x15A-if00
+2026-12-20 11:19:50,669 - INFO - RoboClaw: encoders reset, actuators set to neutral (1100)
+2026-12-20 11:19:50,973 - INFO - RoboClaw: serial port closed (ready for subprocess)
+2026-12-20 11:19:50,973 - INFO - Application started
+2026-12-20 11:19:50,973 - INFO - Starting main function
+2026-12-20 11:19:50,973 - INFO - Waiting for user input...
+2026-12-20 11:19:50,977 - INFO - Background GPS heading capture started
+2026-12-20 11:21:50,994 - INFO - Inactivity timeout reached. Restarting menu.
+2026-12-20 11:21:50,997 - INFO - Background GPS port closed
+2026-12-20 11:21:50,997 - WARNING - No valid heading captured to persist
+2026-12-20 11:21:50,997 - INFO - Waiting for user input...
+2026-12-20 11:21:50,999 - INFO - Background GPS heading capture started
+2026-12-20 11:23:10,032 - INFO - Background GPS port closed
+2026-12-20 11:23:10,032 - WARNING - No valid heading captured to persist
+2026-12-20 11:23:11,033 - INFO - User selected mode: B
+2026-12-20 11:23:11,034 - INFO - Mode B selected
+2026-12-20 11:23:11,034 - INFO - Enter a 2-digit combination
+2026-12-20 11:23:11,327 - INFO - Digit entered: 6
+2026-12-20 11:23:12,013 - INFO - Digit entered: 6
+2026-12-20 11:23:12,034 - INFO - Combination entered: 66
+2026-12-20 11:23:12,034 - INFO - File with ID 66 found in Record/Data
+2026-12-20 11:23:18,048 - INFO - Deployed version: feat/2026-12-plan-implementation @ 71c7169 | dirty=YES | status: 1 tracked file(s) changed: constants.py
+2026-12-20 11:23:18,048 - WARNING - Working tree has uncommitted changes to tracked files - the running code does not match any commit
+2026-12-20 11:23:18,050 - INFO - Setting UBX Rate to 200 ms (5 Hz)
+2026-12-20 11:23:26,559 - INFO - UBX Rate set to 200 ms (5 Hz)
+2026-12-20 11:23:26,560 - INFO - Closed GPS port after configuration
+2026-12-20 11:23:26,560 - INFO - Triggering readRecordedRun with combination: 66
+2026-12-20 11:24:37,550 - INFO - Subprocess exited with code: 4
+2026-12-20 11:24:38,606 - INFO - Waiting for user input...
+2026-12-20 11:24:38,684 - INFO - Background GPS heading capture started
+2026-12-20 11:24:41,372 - INFO - Background GPS port closed
+2026-12-20 11:24:41,506 - INFO - Persisted heading 348.2° (accuracy: 1.0°) captured at 2026-12-20 11:24:40
+2026-12-20 11:24:42,578 - INFO - User selected mode: D
+2026-12-20 11:24:42,593 - INFO - Mode D selected
+2026-12-20 11:24:43,608 - INFO - Waiting for user input...
+2026-12-20 11:24:43,660 - INFO - Background GPS heading capture started
+2026-12-20 11:25:32,918 - INFO - Background GPS port closed
+2026-12-20 11:25:33,007 - INFO - Persisted heading 31.9° (accuracy: 1.0°) captured at 2026-12-20 11:25:32
+2026-12-20 11:25:34,074 - INFO - User selected mode: B
+2026-12-20 11:25:34,089 - INFO - Mode B selected
+2026-12-20 11:25:34,104 - INFO - Enter a 2-digit combination
+2026-12-20 11:25:34,773 - INFO - Digit entered: 6
+2026-12-20 11:25:35,320 - INFO - Digit entered: 6
+2026-12-20 11:25:35,361 - INFO - Combination entered: 66
+2026-12-20 11:25:35,401 - INFO - File with ID 66 found in Record/Data
+2026-12-20 11:25:41,687 - INFO - Deployed version: feat/2026-12-plan-implementation @ 71c7169 | dirty=YES | status: 1 tracked file(s) changed: constants.py
+2026-12-20 11:25:41,697 - WARNING - Working tree has uncommitted changes to tracked files - the running code does not match any commit
+2026-12-20 11:25:41,749 - INFO - Setting UBX Rate to 200 ms (5 Hz)
+2026-12-20 11:25:50,383 - INFO - UBX Rate set to 200 ms (5 Hz)
+2026-12-20 11:25:50,494 - INFO - Closed GPS port after configuration
+2026-12-20 11:25:50,510 - INFO - Triggering readRecordedRun with combination: 66
+2026-12-20 11:26:40,399 - INFO - Subprocess exited with code: 0
+2026-12-20 11:26:41,477 - INFO - Waiting for user input...
+2026-12-20 11:26:41,529 - INFO - Background GPS heading capture started
+2026-12-20 11:26:45,804 - INFO - Background GPS port closed
+2026-12-20 11:26:46,270 - INFO - Persisted heading 31.9° (accuracy: 1.0°) captured at 2026-12-20 11:25:32
+2026-12-20 11:26:47,631 - INFO - User selected mode: D
+2026-12-20 11:26:47,631 - INFO - Mode D selected
+2026-12-20 11:26:48,648 - INFO - Waiting for user input...
+2026-12-20 11:26:48,760 - INFO - Background GPS heading capture started
+2026-12-20 11:27:03,172 - ERROR - Unknown protocol header b'$1'.
+2026-12-20 11:27:05,165 - ERROR - Unknown protocol header b'$$'.
+2026-12-20 11:27:31,391 - ERROR - Unknown protocol header b'$$'.
+2026-12-20 11:28:48,742 - INFO - Inactivity timeout reached. Restarting menu.
+2026-12-20 11:28:49,081 - INFO - Background GPS port closed
+2026-12-20 11:28:50,194 - INFO - Persisted heading 251.4° (accuracy: 1.0°) captured at 2026-12-20 11:26:58
+2026-12-20 11:28:50,209 - INFO - Waiting for user input...
+2026-12-20 11:28:50,298 - INFO - Background GPS heading capture started
+2026-12-20 11:30:50,336 - INFO - Inactivity timeout reached. Restarting menu.
+2026-12-20 11:30:50,499 - INFO - Background GPS port closed
+2026-12-20 11:30:50,737 - INFO - Persisted heading 251.4° (accuracy: 1.0°) captured at 2026-12-20 11:26:58
+2026-12-20 11:30:50,823 - INFO - Waiting for user input...
+2026-12-20 11:30:50,901 - INFO - Background GPS heading capture started
+2026-12-20 11:32:50,924 - INFO - Inactivity timeout reached. Restarting menu.
+2026-12-20 11:32:51,130 - INFO - Background GPS port closed
+2026-12-20 11:32:51,429 - INFO - Persisted heading 251.4° (accuracy: 1.0°) captured at 2026-12-20 11:26:58
+2026-12-20 11:32:51,444 - INFO - Waiting for user input...
+2026-12-20 11:32:51,623 - INFO - Background GPS heading capture started
+2026-12-20 11:33:10,649 - ERROR - Unknown protocol header b'\xb5\x00'.
+2026-12-20 11:34:51,702 - INFO - Inactivity timeout reached. Restarting menu.
+2026-12-20 11:34:51,812 - INFO - Background GPS port closed
+2026-12-20 11:34:52,141 - INFO - Persisted heading 251.4° (accuracy: 1.0°) captured at 2026-12-20 11:26:58
+2026-12-20 11:34:52,141 - INFO - Waiting for user input...
+2026-12-20 11:34:52,239 - INFO - Background GPS heading capture started

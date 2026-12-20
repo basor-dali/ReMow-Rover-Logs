@@ -1,0 +1,50 @@
+SAFETY PRECONDITIONS - all of them, every time:
+  1. ENGINE OFF.  This test is never run with the engine running.  (If the
+     RoboClaw only has power with the key on: key on, engine NOT started.)
+  2. Mower on stands with the drive wheels clear of the ground, OR both
+     actuators unpinned from the hydro control arms.
+  3. Blades off (PTO disengaged).
+  4. One person at the kill switch / battery disconnect for the whole test,
+     watching the actuators, hands clear of the linkages.
+  5. selectMode.py is NOT running (it holds the RoboClaw at start-up and
+     launches Repeat on a key press):  sudo pkill -f selectMode.py
+  6. Ctrl-C at any time commands neutral (1100) and verifies it by read-back.
+The actuators will move over their full travel (420..1450 counts).
+
+Type GO and press Enter to start (anything else aborts): [constants] GPS (Rover F9P): auto-detected /dev/serial/by-id/usb-u-blox_AG_-_www.u-blox.com_u-blox_GNSS_receiver-if00
+[constants] RoboClaw: auto-detected /dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x15A-if00
+
+=== resend ===
+sub-test resend: 3 phase(s), about 24 s.  Logging to /home/dali/Documents/ReMow-Rover-Tests/bench/results/roboclaw_resend_20261220-111332.csv
+  phase single                 rep 1: settle at 1100/1100, 1 command(s), 6.0 s
+  phase resend                 rep 1: settle at 1100/1100, 30 command(s), 6.0 s
+  phase ramp                   rep 1: settle at 1100/1100, 30 command(s), 6.0 s
+neutral commanded (Buffer=1) and VERIFIED in 1.79 s: read-back (1088, 1092)
+analysis of /home/dali/Documents/ReMow-Rover-Tests/bench/results/roboclaw_resend_20261220-111332.csv
+test: resend
+expected: about 1.7 s for the 680-count travel in all three = repeated pre-emption is harmless; about 4 s when re-sent or ramped = each pre-empt restarts the profile from rest at the measured position
+poll rate achieved (slowest phase): 98 Hz
+  accel/decel 8000    travel to within 40 counts: single 1.89 s, re-sent every 200 ms 1.89 s (x1.00), 100-count ramp 1.91 s (x1.01); mid-travel rate single/resend/ramp 73/73/74 counts per epoch; buffer depth max 129 -> QUEUE
+
+Buffer=1 phases: QUEUE
+VERDICT: QUEUE
+
+thresholds used:
+  alt_preempt_settle_max_s     1.0
+  alt_queue_settle_min_s       2.0
+  neutral_tol_counts           60
+  poll_hz_min                  50.0
+  pulse_arrival_peak_min       900
+  pulse_preempt_peak_max       640
+  pulse_queue_peak_min         700
+  queue_depth_min              1
+  replay_away_counts           20
+  replay_away_epochs_min       3
+  replay_backlog_depth_min     2
+  replay_field_rms_ok          40
+  resend_ok_ratio_max          1.25
+  resend_restart_ratio_min     1.6
+  settle_tol_counts            20
+  stop_preempt_min_pos         950
+  stop_queue_max_pos           850
+  travel_tol_counts            40

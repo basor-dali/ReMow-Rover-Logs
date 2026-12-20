@@ -1,0 +1,65 @@
+SAFETY PRECONDITIONS - all of them, every time:
+  1. ENGINE OFF.  This test is never run with the engine running.  (If the
+     RoboClaw only has power with the key on: key on, engine NOT started.)
+  2. Mower on stands with the drive wheels clear of the ground, OR both
+     actuators unpinned from the hydro control arms.
+  3. Blades off (PTO disengaged).
+  4. One person at the kill switch / battery disconnect for the whole test,
+     watching the actuators, hands clear of the linkages.
+  5. selectMode.py is NOT running (it holds the RoboClaw at start-up and
+     launches Repeat on a key press):  sudo pkill -f selectMode.py
+  6. Ctrl-C at any time commands neutral (1100) and verifies it by read-back.
+The actuators will move over their full travel (420..1450 counts).
+
+Type GO and press Enter to start (anything else aborts): [constants] GPS (Rover F9P): auto-detected /dev/serial/by-id/usb-u-blox_AG_-_www.u-blox.com_u-blox_GNSS_receiver-if00
+[constants] RoboClaw: auto-detected /dev/serial/by-id/usb-Basicmicro_Inc._USB_Roboclaw_2x15A-if00
+
+=== stop ===
+sub-test stop: 6 phase(s), about 33 s.  Logging to /home/dali/Documents/ReMow-Rover-Tests/bench/results/roboclaw_stop_20261220-111011.csv
+  phase buffer0                rep 1: settle at 1100/1100, 2 command(s), 3.5 s
+  phase buffer0                rep 2: settle at 1100/1100, 2 command(s), 3.5 s
+  phase buffer0                rep 3: settle at 1100/1100, 2 command(s), 3.5 s
+  phase buffer1                rep 1: settle at 1100/1100, 2 command(s), 3.5 s
+  phase buffer1                rep 2: settle at 1100/1100, 2 command(s), 3.5 s
+  phase buffer1                rep 3: settle at 1100/1100, 2 command(s), 3.5 s
+neutral commanded (Buffer=1) and VERIFIED in 0.02 s: read-back (1088, 1094)
+analysis of /home/dali/Documents/ReMow-Rover-Tests/bench/results/roboclaw_stop_20261220-111011.csv
+test: stop
+expected: queue: travels on toward about 710, neutral reached after about 1.2-1.4 s; pre-empt: stays above about 1000, neutral in about 0.35 s
+poll rate achieved (slowest phase): 99 Hz
+  buffer0          rep 1 M1: travelled on to 799 (at 0.94 s); stayed within 60 of neutral from 1.39 s after the neutral command; buffer depth max 1 -> QUEUE
+  buffer0          rep 1 M2: travelled on to 768 (at 0.93 s); stayed within 60 of neutral from 1.39 s after the neutral command; buffer depth max 129 -> QUEUE
+  buffer0          rep 2 M1: travelled on to 798 (at 0.93 s); stayed within 60 of neutral from 1.40 s after the neutral command; buffer depth max 1 -> QUEUE
+  buffer0          rep 2 M2: travelled on to 767 (at 0.92 s); stayed within 60 of neutral from 1.40 s after the neutral command; buffer depth max 129 -> QUEUE
+  buffer0          rep 3 M1: travelled on to 798 (at 0.92 s); stayed within 60 of neutral from 1.39 s after the neutral command; buffer depth max 1 -> QUEUE
+  buffer0          rep 3 M2: travelled on to 767 (at 0.93 s); stayed within 60 of neutral from 1.40 s after the neutral command; buffer depth max 1 -> QUEUE
+  buffer1          rep 1 M1: travelled on to 918 (at 0.63 s); stayed within 60 of neutral from 0.78 s after the neutral command; buffer depth max 0 -> INCONCLUSIVE
+  buffer1          rep 1 M2: travelled on to 909 (at 0.62 s); stayed within 60 of neutral from 0.76 s after the neutral command; buffer depth max 0 -> INCONCLUSIVE
+  buffer1          rep 2 M1: travelled on to 914 (at 0.64 s); stayed within 60 of neutral from 0.80 s after the neutral command; buffer depth max 0 -> INCONCLUSIVE
+  buffer1          rep 2 M2: travelled on to 899 (at 0.63 s); stayed within 60 of neutral from 0.80 s after the neutral command; buffer depth max 0 -> INCONCLUSIVE
+  buffer1          rep 3 M1: travelled on to 914 (at 0.65 s); stayed within 60 of neutral from 0.80 s after the neutral command; buffer depth max 0 -> INCONCLUSIVE
+  buffer1          rep 3 M2: travelled on to 899 (at 0.63 s); stayed within 60 of neutral from 0.80 s after the neutral command; buffer depth max 0 -> INCONCLUSIVE
+
+Buffer=0 phases: QUEUE
+Buffer=1 phases: INCONCLUSIVE
+VERDICT: INCONCLUSIVE
+
+thresholds used:
+  alt_preempt_settle_max_s     1.0
+  alt_queue_settle_min_s       2.0
+  neutral_tol_counts           60
+  poll_hz_min                  50.0
+  pulse_arrival_peak_min       900
+  pulse_preempt_peak_max       640
+  pulse_queue_peak_min         700
+  queue_depth_min              1
+  replay_away_counts           20
+  replay_away_epochs_min       3
+  replay_backlog_depth_min     2
+  replay_field_rms_ok          40
+  resend_ok_ratio_max          1.25
+  resend_restart_ratio_min     1.6
+  settle_tol_counts            20
+  stop_preempt_min_pos         950
+  stop_queue_max_pos           850
+  travel_tol_counts            40

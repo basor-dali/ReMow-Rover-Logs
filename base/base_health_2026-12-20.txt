@@ -1,0 +1,53 @@
+Base health check on COM4, 2026-12-20 10:45:54 (read-only)
+== 1. IDENTITY ==
+  software EXT CORE 1.00 (9e1716), hardware 00190000
+  ROM BASE 0x118B2060; FWVER=HPG 1.51; PROTVER=27.50; MOD=ZED-F9P; GPS;GLO;GAL;BDS; SBAS;QZSS
+  uptime 30104.2 min (time to first fix 64.6 s)
+
+== 2. TIME MODE AND POSITION ==
+  CFG-TMODE-MODE = 2 (FIXED); nav rate 1000 ms
+  fixed LLH: 37.900955965, -97.664199836, height 409.3115 m
+  fixed position accuracy setting: 1.0000 m
+  NAV-SVIN: active=0 valid=0 duration=0 s, mean accuracy 94868.326 m, 0 observations
+  NAV-PVT: fix 5 (TIME only (normal for a base in survey-in/fixed mode)), gnssFixOK=1, 29 satellites, hAcc 0.816 m
+           37.90095600, -97.66419980, hMSL 435.56 m
+
+== 3. PORT OUTPUTS ==
+  UART1 out: RTCM3X            , 57600 baud, enabled=1
+  UART2 out: RTCM3X            , 57600 baud, enabled=1
+        RTCM (type@rate): 1005@1  1074@1  1084@1  1094@1  1124@1  1230@5
+  USB   out: UBX+NMEA+RTCM3X   
+        RTCM (type@rate): 1005@1  1074@1  1084@1  1094@1  1124@1  1230@5
+  I2C   out: RTCM3X            
+  SPI   out: RTCM3X            
+
+== 4. TX BUFFERS, watched for 180 s ==
+  176 polls sent; 176 MON-COMMS and 176 MON-TXBUF replies
+  port    max use%     peak%  max pend    bytes/s   of baud  rx overrun/skipped (new)
+  UART1          0         0         0          -            
+  UART2          2         2       482        496        9%  0 / 0
+  USB            3        10         0       1400            0 / 0
+  I2C            0         0         0          -            
+  SPI            0         0         0          -            
+  error flags: alloc set in 0 of 352 replies, mem in 0; per-port 'limit reached' bits 0x00
+  all ports together (MON-TXBUF): max use 3% in this window, peak 10% since the receiver started
+  ('peak%' is since the receiver started; 'max use%' is this window. USB carries this script's own polls.)
+  RTCM leaves on: UART2, USB
+
+== 5. ANTENNA AND SIGNALS ==
+  RF block 0: antenna DONTKNOW, power DONTKNOW, jamming unknown/off (indicator 5/255), AGC 5616/8191, noise 84
+  RF block 1: antenna DONTKNOW, power DONTKNOW, jamming unknown/off (indicator 4/255), AGC 5265/8191, noise 49
+  57 signals from 36 satellites; C/N0 median 41, min 17, max 50 dBHz; 33 at 40 or above
+  by constellation: BDS 10, GAL 14, GLO 16, GPS 15, SBAS 2
+
+== 6. RECEIVER TEXT MESSAGES ==
+  none during the window
+
+== unsolicited messages seen on this port ==
+  1005 x185, 1074 x185, 1084 x185, 1094 x185, 1124 x185, 1230 x37, GNGGA x185, GNGLL x185, GNGSA x925, GNRMC x185, GNVTG x185, NAV-RELPOSNED x185, NAV-SVIN x184
+  (ACK-ACK x7: the receiver's acknowledgements of this script's config READS)
+
+== SUMMARY ==
+  TX buffers: no alloc/mem flag in the window; worst non-USB port usage 2%; all-port peak since start 10%
+  'txbuf' warnings in receiver text: 0
+  time mode: FIXED
